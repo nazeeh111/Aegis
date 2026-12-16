@@ -1,0 +1,35 @@
+name: Check Aegis
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the engine, tour, patches and pinned comparison
+        run: |
+          python3 -m unittest discover -v
+          python3 -m benchmark.score
+      - name: Reproduce and run the portable archive
+        run: |
+          python3 package.py
+          sha256sum -c SHA256SUMS
+          python3 -I build/aegis.pyz --tour --out build/demo
+          python3 -I build/aegis.pyz fixtures/relay.json --since fixtures/harbor.json --json > build/compared.json
+          cmp build/compared.json build/demo/relay/evidence.json

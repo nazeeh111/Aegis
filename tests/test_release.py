@@ -20,8 +20,10 @@ class Report(HTMLParser):
         self.links = []
         self.selects = 0
         self.events = []
+        self.skip = False
 
     def handle_starttag(self, tag, attrs):
+        self.skip = tag in ("style", "script")
         attributes = dict(attrs)
         if "id" in attributes:
             self.ids.add(attributes["id"])
@@ -33,7 +35,8 @@ class Report(HTMLParser):
             raise AssertionError("Unexpected external content")
 
     def handle_data(self, data):
-        self.events.append(data)
+        if not self.skip:
+            self.events.append(data)
 
 
 class ReleaseTests(unittest.TestCase):
@@ -111,7 +114,7 @@ class ReleaseTests(unittest.TestCase):
             "suppressed",
             "Review patch",
         ):
-            self.assertIn(phrase, " ".join(parser.events))
+            self.assertIn(phrase.casefold(), " ".join(parser.events).casefold())
         data = json.loads((self.report / "evidence.json").read_text())
         self.assertEqual(data["first"], "C5")
 

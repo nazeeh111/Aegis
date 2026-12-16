@@ -7,6 +7,14 @@ from .evidence import timestamp, value_of
 from .repairs import change
 
 
+def applicability(rule, value):
+    if value in rule["affected"]:
+        return True
+    if value == rule["fixed"]:
+        return False
+    return None
+
+
 def observation(data, rule, record):
     digest = record["digest"]
     rev = data["artifacts"].get(digest)
@@ -36,7 +44,7 @@ def observation(data, rule, record):
         "digest": digest,
         "revision": rev,
         "resolved": source,
-        "matches": source in rule["affected"] if source else None,
+        "matches": applicability(rule, source),
         "observed": actual,
         "present": present,
         "used": fact.get("used"),
@@ -75,7 +83,7 @@ def reconcile(data, key, name, records, decisions):
 
     decision = decisions.get((name, key, current.get("digest")))
     policy = None
-    if decision and decision["until"] > data["as_of"]:
+    if decision and decision["until"] > data["as_of"] and state in ("open", "reopened"):
         policy = decision["kind"]
     affected = state in ("open", "reopened")
     eligible = affected and policy != "accepted-risk"
@@ -93,6 +101,7 @@ def reconcile(data, key, name, records, decisions):
         "repair": eligible,
         "policy": policy,
         "until": decision["until"] if decision else None,
+        "treatment": decision["kind"] if decision else None,
         "history": history,
         "confidence": confidence,
         "relevance": relevance,
@@ -113,7 +122,9 @@ def audit_report(data, raw):
         reason = "different target"
     elif source is None:
         reason = "missing target"
-    elif source not in rule["affected"]:
+    elif applicability(rule, source) is None:
+        reason = "unknown applicability"
+    elif source == rule["fixed"]:
         reason = "no advisory match"
     else:
         reason = "matched source"
@@ -134,33 +145,34 @@ def audit_report(data, raw):
     return dict(report, resolved=source, link=reason)
 
 
-def sensitivity(group, groups):
+def sensitivity(group, groups, cutoff):
     """One-variable counterfactuals. Never count hypothetical points in current rank."""
     notes = []
     for row in group["assets"]:
-        if row["needs_evidence"]:
-            reason = "Confirm the affected value and exposure"
-        elif row["affected"] and row["policy"] == "accepted-risk":
-            reason = "Revisit risk acceptance and confirm exposure"
+        options = []
+        maximum = group["impact"] * row["relevance"]
+        accepted = row["treatment"] == "accepted-risk" and row["until"] > cutoff
+        if accepted and (row["needs_evidence"] or row["affected"]):
+            options.append(("Revisit risk acceptance and confirm fresh exposure", maximum))
+        elif row["needs_evidence"]:
+            options.append(("Confirm the affected value and exposure", maximum))
         elif row["repair"] and row["confidence"] < 1:
-            reason = "Confirm exposure"
-        elif row["repair"]:
-            reason = "Verify a fixed rollout"
-        else:
-            continue
-        potential = 0 if reason.startswith("Verify") else group["impact"] * row["relevance"]
-        score = round(group["score"] + potential - row["points"], 2)
-        rank = (
-            None
-            if not score
-            else 1
-            + sum(
-                (-other["score"], other["id"]) < (-score, group["id"])
-                for other in groups
-                if other is not group
+            options.append(("Confirm exposure", maximum))
+        if row["repair"]:
+            options.append(("Verify a fixed rollout", 0))
+        for reason, potential in options:
+            score = round(group["score"] + potential - row["points"], 2)
+            rank = (
+                None
+                if not score
+                else 1
+                + sum(
+                    (-other["score"], other["id"]) < (-score, group["id"])
+                    for other in groups
+                    if other is not group
+                )
             )
-        )
-        notes.append({"asset": row["asset"], "evidence": reason, "score": score, "rank": rank})
+            notes.append({"asset": row["asset"], "evidence": reason, "score": score, "rank": rank})
     return notes
 
 
@@ -198,7 +210,7 @@ def analyze(data):
     groups.sort(key=lambda g: (-g["score"], g["id"]))
     for idx, group in enumerate(groups, 1):
         group["rank"] = idx if group["score"] else None
-        group["sensitivity"] = sensitivity(group, groups)
+        group["sensitivity"] = sensitivity(group, groups, data["as_of"])
         group["change"] = change(data, group)
     return {
         "repository": data["repository"],

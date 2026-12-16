@@ -12,6 +12,8 @@ MEMBERS = (
     "aegis/evidence.py",
     "aegis/repairs.py",
     "aegis/report.py",
+    "aegis/review.py",
+    "aegis/report.js",
     "aegis/report.css",
     "fixtures/__init__.py",
     "fixtures/harbor.json",

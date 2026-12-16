@@ -2,6 +2,47 @@
 
 **Which repair matters most, and where is it still missing?** Aegis turns authorized, read-only evidence into a ranked repair queue, an offline HTML workbench and reviewable patches. Each deployment keeps its own history, even after a fix lands in Git.
 
+**[Open the interactive demo](https://nazeeh111.github.io/Aegis/)** · [Download v0.1.0](https://github.com/nazeeh111/Aegis/releases/tag/v0.1.0) · [Evidence format](docs/evidence.md) · [Benchmark](benchmark/README.md)
+
+[![Aegis workbench showing the recommended codec rollout, ranked repairs and deployment evidence](docs/workbench.jpg)](https://nazeeh111.github.io/Aegis/)
+
+### Follow one repair
+
+1. In **Harbor**, expand **west**. The codec was fixed there and then rolled back. The source merge did not protect the older artifact.
+2. Open **Test ranking**. Select **R9 · canary** to preview a new exposure. The renderer moves from 9 to 18 points and overtakes the codec. Reset to return to the recorded scores.
+3. Switch to **Relay → Snapshot changes** for the later evidence. Inspect the two codec closures and the regression on edge.
+4. Open **Visibility gaps** to see which records are missing. Use **Export** for a Markdown repair checklist or auditable JSON.
+
+### Run the current workbench offline
+
+Use Git and Python 3.10+ with its standard library. No accounts, API keys or runtime dependencies are required.
+
+```sh
+git clone https://github.com/nazeeh111/Aegis.git
+cd Aegis
+python3 -m aegis --tour --out build/tour
+```
+
+Open `build/tour/index.html`. Keep the directory together for the linked snapshots, patches and exports. Press `/` to find an advisory, package or deployment, Enter to select the first match and Escape to clear the search.
+
+For your own authorized, sanitized evidence, supply a [schema 1 bundle](docs/evidence.md). Use a new output directory for each assessment.
+
+```sh
+python3 -m aegis fixtures/harbor.json --out build/first
+python3 -m aegis fixtures/relay.json --since fixtures/harbor.json --out build/later
+```
+
+### Use a single file
+
+| Version | How to run |
+| --- | --- |
+| Published v0.1.0 | Download [aegis.pyz](https://github.com/nazeeh111/Aegis/releases/download/v0.1.0/aegis.pyz) and [SHA256SUMS](https://github.com/nazeeh111/Aegis/releases/download/v0.1.0/SHA256SUMS) into a new folder. Run `shasum -a 256 -c SHA256SUMS`, then `python3 aegis.pyz --demo harbor --out report`. |
+| Current main | From a clean source checkout run `python3 package.py`, `shasum -a 256 -c SHA256SUMS` and `python3 build/aegis.pyz --tour --out build/portable`. |
+
+The [demo](https://nazeeh111.github.io/Aegis/) shows the newer workbench from main. The original release includes the first report UI, both demos and patch checks. Its [verified build](https://github.com/nazeeh111/Aegis/actions/runs/49823771834) remains pinned to the v0.1.0 tag. Use each archive with its own checksum file.
+
+### The repair queue
+
 In the Harbor example, the codec upgrade has already merged. Three deployments still run the old artifact. One rolled back after a successful rollout.
 
 | Order | Repair | Impact | Actionable assets | Points |
@@ -10,25 +51,6 @@ In the Harbor example, the codec upgrade has already merged. Three deployments s
 | 2 | Review ink-render 2.0.1 | 9 | east | 9 |
 | 3 | Limit archive bucket access | 7 | warehouse | 3.5 |
 | 4 | Limit mirror bucket access | 7 | warehouse | 2.1 |
-
-### Run the release
-
-Download the [v0.1.0 source archive](https://github.com/nazeeh111/Aegis/archive/refs/tags/v0.1.0.zip) and open a terminal in the extracted directory. Use Python 3.10+ with its standard library. Both examples run offline without credentials.
-
-```sh
-python3 -m aegis --demo harbor --out harbor-report
-python3 -m aegis --demo relay --out relay-report
-```
-
-Open `harbor-report/index.html` locally. Select a repair, filter its assets and expand a row for the exact revision, artifact digest and observation history. Review the diff and the evidence that could reorder the queue. Each output directory must be new. Keep the JSON and patches beside the HTML for downloads.
-
-For a portable single-file build, run the following commands from that directory. The checksum covers the application and both bundled fixtures.
-
-```sh
-python3 package.py
-shasum -a 256 -c SHA256SUMS
-python3 build/aegis.pyz --demo harbor
-```
 
 ### Reproduce from a clean checkout
 
@@ -80,6 +102,6 @@ Harbor gives C5 a score of 5 × (1 + 0.8 + 0.8) = 13. R9 earns 9 × 1 = 9. A fre
 
 ### Evidence and limits
 
-Version 0.1.0 accepts **sanitized, normalized JSON snapshots**. It supports projected npm lockfile v3 entries, bucket access definitions, exact advisory values, scanner dispositions and read-only observations of content-addressed example artifacts. It has no live connectors, credential handling, active scanning or automatic remediation. All examples, advisory identifiers and deployments are fictional.
+Aegis accepts **sanitized, normalized JSON snapshots**. It supports projected npm lockfile v3 entries, bucket access definitions, exact advisory values, scanner dispositions and read-only observations of content-addressed example artifacts. It has no live connectors, credential handling, active scanning or automatic remediation. All examples, advisory identifiers and deployments are fictional.
 
 See the [input contract](docs/evidence.md) for trust boundaries and [labeled comparison](benchmark/README.md) for per-method results and limitations. On the two related snapshots, Aegis and one fresh same-model review both matched the labels. This small replay does not measure production accuracy.

@@ -10,6 +10,7 @@ from . import __version__
 from .engine import analyze
 from .evidence import INFRA, LOCK, Invalid, read, require, unique
 from .report import render
+from .review import compare, describe, plan
 
 
 def summary(result):
@@ -17,6 +18,28 @@ def summary(result):
     print(
         f"Freshness window {result['max_age_hours']} h  |  {len(result['reports'])} scanner records"
     )
+    if result["first"]:
+        top = result["groups"][0]
+        names = ", ".join(r["asset"] for r in top["assets"] if r["repair"])
+        print(f"First · {describe(top)} for {names} ({top['score']:g} points)")
+    else:
+        print("No confirmed actionable repair. Review any remaining evidence gaps.")
+    if "comparison" in result:
+        prior = result["comparison"]
+        print(
+            f"Since {prior['as_of']} · first {prior['first'] or 'none'} → {result['first'] or 'none'}"
+        )
+        for delta in prior["changes"]:
+            before, after = delta["before"], delta["after"]
+            changed = [
+                f"{field} {before.get(field)} → {after.get(field)}"
+                for field in ("state", "policy", "until", "points", "at", "digest")
+                if before.get(field) != after.get(field)
+            ]
+            print(
+                f"  {delta['id']} / {delta['asset']} · "
+                + (", ".join(changed) or "evidence changed")
+            )
     for group in result["groups"]:
         change = group["change"]
         rank = f"#{group['rank']}" if group["rank"] else "–"
@@ -41,7 +64,7 @@ def summary(result):
         for note in group["sensitivity"]:
             if note["rank"] != group["rank"]:
                 print(
-                    f"    If confirmed on {note['asset']} · {note['evidence']} "
+                    f"    {note['evidence']} on {note['asset']} "
                     f"→ score {note['score']:g}, rank {note['rank'] or 'off queue'}"
                 )
     print(
@@ -49,9 +72,10 @@ def summary(result):
     )
 
 
-def write_report(folder, result):
+def write_report(folder, result, tour=None):
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
-    (folder / "index.html").write_text(render(result), encoding="utf-8")
+    (folder / "index.html").write_text(render(result, tour), encoding="utf-8")
+    (folder / "plan.md").write_text(plan(result), encoding="utf-8")
     (folder / "evidence.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     for group in result["groups"]:
         if "diff" in group["change"]:
@@ -60,13 +84,35 @@ def write_report(folder, result):
                 stream.write(group["change"]["diff"])
 
 
+def write_tour(folder):
+    snapshots = [
+        analyze(read(package_files("fixtures").joinpath(name + ".json")))
+        for name in ("harbor", "relay")
+    ]
+    snapshots[1]["comparison"] = compare(*snapshots)
+    write_report(folder, snapshots[0], "harbor")
+    write_report(folder / "relay", snapshots[1], "relay")
+    print(
+        "Open index.html in the new report directory. Switch from Harbor to Relay to see the rollout."
+    )
+    print("Harbor · " + describe(snapshots[0]["groups"][0]))
+    print("Relay · " + describe(snapshots[1]["groups"][0]))
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description="Rank repairs from a sanitized local Aegis bundle."
+        description="Rank repairs from a sanitized local Aegis bundle.",
+        epilog="Try --tour --out demo, then open demo/index.html.",
     )
     parser.add_argument("--version", action="version", version=__version__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("bundle", type=Path, nargs="?")
+    source.add_argument(
+        "--tour", action="store_true", help="export two linked snapshots and compare them"
+    )
+    parser.add_argument(
+        "--since", type=Path, help="compare against an earlier bundle for the same repository"
+    )
     source.add_argument(
         "--demo", choices=["harbor", "relay"], help="use a built-in sanitized example"
     )
@@ -80,12 +126,24 @@ def main():
         metavar=("ADVISORY", "TREE"),
         help="verify the projected files after applying a patch",
     )
+    if len(sys.argv) == 1:
+        parser.print_help()
+        return 0
     args = parser.parse_args()
+    if args.tour and (not args.out or args.since or args.check or args.json):
+        parser.error("use --tour with only --out DIR")
+    if args.check and (args.since or args.out or args.json):
+        parser.error("use --check with a bundle or demo only")
     try:
+        if args.tour:
+            write_tour(args.out)
+            return 0
         data = read(
             package_files("fixtures").joinpath(args.demo + ".json") if args.demo else args.bundle
         )
         result = analyze(data)
+        if args.since:
+            result["comparison"] = compare(analyze(read(args.since)), result)
         if args.check:
             from .repairs import verify
 
@@ -109,6 +167,10 @@ def main():
             print(json.dumps(result, indent=2))
         else:
             summary(result)
+            if args.out:
+                print(
+                    "Open index.html in the new report directory. The repair checklist is in plan.md."
+                )
         return 0
     except Invalid as error:
         print(f"Aegis rejected the evidence · {error}", file=sys.stderr)
