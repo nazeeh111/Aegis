@@ -1,0 +1,916 @@
+{
+  "repository": "example/harbor",
+  "head": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+  "as_of": "2026-01-15T12:00:00Z",
+  "max_age_hours": 48,
+  "reports": [
+    {
+      "id": "s01",
+      "scanner": "tide",
+      "advisory": "C5",
+      "asset": "east",
+      "target": "node_modules/bay-codec",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "1.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s02",
+      "scanner": "shoal",
+      "advisory": "C5",
+      "asset": "east",
+      "target": "node_modules/bay-codec",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "1.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s03",
+      "scanner": "tide",
+      "advisory": "R9",
+      "asset": "east",
+      "target": "node_modules/ink-render",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "2.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s04",
+      "scanner": "shoal",
+      "advisory": "R9",
+      "asset": "east",
+      "target": "node_modules/ink-render",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-15T09:00:00Z",
+      "state": "closed",
+      "resolved": "2.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s05",
+      "scanner": "tide",
+      "advisory": "D8",
+      "asset": "east",
+      "target": "node_modules/manual-kit",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "3.1.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s06",
+      "scanner": "tide",
+      "advisory": "L10",
+      "asset": "east",
+      "target": "node_modules/rope-lib",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "4.0.2",
+      "link": "no advisory match"
+    },
+    {
+      "id": "s07",
+      "scanner": "tide",
+      "advisory": "C5",
+      "asset": "west",
+      "target": "node_modules/bay-codec",
+      "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+      "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+      "at": "2026-01-13T09:00:00Z",
+      "state": "closed",
+      "resolved": "1.0.1",
+      "link": "no advisory match"
+    },
+    {
+      "id": "s08",
+      "scanner": "tide",
+      "advisory": "C5",
+      "asset": "north",
+      "target": "node_modules/bay-codec",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-11T09:00:00Z",
+      "state": "open",
+      "resolved": "1.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s09",
+      "scanner": "tide",
+      "advisory": "A7",
+      "asset": "warehouse",
+      "target": "bucket.archive",
+      "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+      "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "shared",
+      "link": "matched source"
+    },
+    {
+      "id": "s10",
+      "scanner": "tide",
+      "advisory": "M7",
+      "asset": "warehouse",
+      "target": "bucket.mirror",
+      "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+      "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "shared",
+      "link": "matched source"
+    },
+    {
+      "id": "s11",
+      "scanner": "tide",
+      "advisory": "R9",
+      "asset": "vault",
+      "target": "node_modules/ink-render",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "2.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s12",
+      "scanner": "tide",
+      "advisory": "C5",
+      "asset": "edge",
+      "target": "node_modules/bay-codec",
+      "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+      "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+      "at": "2026-01-09T09:00:00Z",
+      "state": "closed",
+      "resolved": "1.0.1",
+      "link": "no advisory match"
+    },
+    {
+      "id": "s13",
+      "scanner": "tide",
+      "advisory": "C5",
+      "asset": "lab",
+      "target": "node_modules/bay-codec",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "1.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s14",
+      "scanner": "tide",
+      "advisory": "D8",
+      "asset": "lab",
+      "target": "node_modules/manual-kit",
+      "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+      "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "3.1.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s15",
+      "scanner": "tide",
+      "advisory": "R9",
+      "asset": "island",
+      "target": "node_modules/ink-render",
+      "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+      "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "open",
+      "resolved": "2.0.0",
+      "link": "matched source"
+    },
+    {
+      "id": "s16",
+      "scanner": "tide",
+      "advisory": "R9",
+      "asset": "canary",
+      "target": "node_modules/ink-render",
+      "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+      "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+      "at": "2026-01-14T09:00:00Z",
+      "state": "closed",
+      "resolved": "2.0.0",
+      "link": "matched source"
+    }
+  ],
+  "groups": [
+    {
+      "id": "C5",
+      "target": "node_modules/bay-codec",
+      "impact": 5,
+      "affected_values": [
+        "1.0.0"
+      ],
+      "fixed": "1.0.1",
+      "head_value": "1.0.1",
+      "reports": [
+        "s01",
+        "s02",
+        "s08",
+        "s13"
+      ],
+      "assets": [
+        {
+          "asset": "east",
+          "tier": "production",
+          "state": "open",
+          "affected": true,
+          "repair": true,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "1.0.0",
+              "matches": true,
+              "observed": "1.0.0",
+              "present": true,
+              "used": true,
+              "exposed": true,
+              "finding": "affected"
+            }
+          ],
+          "confidence": 1,
+          "relevance": 1,
+          "points": 5,
+          "needs_evidence": false
+        },
+        {
+          "asset": "edge",
+          "tier": "production",
+          "state": "stale",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-07T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "1.0.0",
+              "matches": true,
+              "observed": "1.0.0",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "affected"
+            },
+            {
+              "at": "2026-01-09T10:00:00Z",
+              "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+              "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+              "resolved": "1.0.1",
+              "matches": false,
+              "observed": "1.0.1",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "fixed"
+            }
+          ],
+          "confidence": 0,
+          "relevance": 1,
+          "points": 0,
+          "needs_evidence": true
+        },
+        {
+          "asset": "lab",
+          "tier": "staging",
+          "state": "unaffected",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-14T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "1.0.0",
+              "matches": true,
+              "observed": null,
+              "present": false,
+              "used": null,
+              "exposed": null,
+              "finding": "absent"
+            }
+          ],
+          "confidence": 0,
+          "relevance": 0.5,
+          "points": 0,
+          "needs_evidence": false
+        },
+        {
+          "asset": "north",
+          "tier": "production",
+          "state": "closed",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-11T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "1.0.0",
+              "matches": true,
+              "observed": "1.0.0",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "affected"
+            },
+            {
+              "at": "2026-01-14T10:00:00Z",
+              "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+              "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+              "resolved": "1.0.1",
+              "matches": false,
+              "observed": "1.0.1",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "fixed"
+            }
+          ],
+          "confidence": 0,
+          "relevance": 1,
+          "points": 0,
+          "needs_evidence": false
+        },
+        {
+          "asset": "south",
+          "tier": "production",
+          "state": "open",
+          "affected": true,
+          "repair": true,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "1.0.0",
+              "matches": true,
+              "observed": "1.0.0",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "affected"
+            }
+          ],
+          "confidence": 0.8,
+          "relevance": 1,
+          "points": 4.0,
+          "needs_evidence": false
+        },
+        {
+          "asset": "west",
+          "tier": "production",
+          "state": "reopened",
+          "affected": true,
+          "repair": true,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-10T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "1.0.0",
+              "matches": true,
+              "observed": "1.0.0",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "affected"
+            },
+            {
+              "at": "2026-01-13T10:00:00Z",
+              "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+              "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+              "resolved": "1.0.1",
+              "matches": false,
+              "observed": "1.0.1",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "fixed"
+            },
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "1.0.0",
+              "matches": true,
+              "observed": "1.0.0",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "affected"
+            }
+          ],
+          "confidence": 0.8,
+          "relevance": 1,
+          "points": 4.0,
+          "needs_evidence": false
+        }
+      ],
+      "score": 13.0,
+      "coverage": 3,
+      "rank": 1,
+      "sensitivity": [
+        {
+          "asset": "east",
+          "evidence": "Verify a fixed rollout",
+          "score": 8.0,
+          "rank": 2
+        },
+        {
+          "asset": "edge",
+          "evidence": "Confirm the affected value and exposure",
+          "score": 18.0,
+          "rank": 1
+        },
+        {
+          "asset": "south",
+          "evidence": "Confirm exposure",
+          "score": 14.0,
+          "rank": 1
+        },
+        {
+          "asset": "west",
+          "evidence": "Confirm exposure",
+          "score": 14.0,
+          "rank": 1
+        }
+      ],
+      "change": {
+        "proposal": "change-11",
+        "merged": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+        "action": "Roll out fixed source",
+        "base": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+        "file": "package-lock.json",
+        "diff": "--- a/package-lock.json\n+++ b/package-lock.json\n@@ -3,7 +3,7 @@\n   \"name\": \"harbor\",\n   \"packages\": {\n     \"node_modules/bay-codec\": {\n-      \"version\": \"1.0.0\"\n+      \"version\": \"1.0.1\"\n     },\n     \"node_modules/ink-render\": {\n       \"version\": \"2.0.0\"\n",
+        "expected": "node_modules/bay-codec version becomes 1.0.1. Other projected settings stay unchanged. Verify each deployment separately.",
+        "check": "Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.",
+        "source_check": "passed"
+      }
+    },
+    {
+      "id": "R9",
+      "target": "node_modules/ink-render",
+      "impact": 9,
+      "affected_values": [
+        "2.0.0"
+      ],
+      "fixed": "2.0.1",
+      "head_value": "2.0.0",
+      "reports": [
+        "s03",
+        "s04",
+        "s11",
+        "s15",
+        "s16"
+      ],
+      "assets": [
+        {
+          "asset": "canary",
+          "tier": "production",
+          "state": "missing observation",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-11T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "2.0.0",
+              "matches": true,
+              "observed": "2.0.0",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "affected"
+            },
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+              "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+              "resolved": "2.0.0",
+              "matches": true,
+              "observed": null,
+              "present": null,
+              "used": null,
+              "exposed": null,
+              "finding": "missing observation"
+            }
+          ],
+          "confidence": 0,
+          "relevance": 1,
+          "points": 0,
+          "needs_evidence": true
+        },
+        {
+          "asset": "east",
+          "tier": "production",
+          "state": "open",
+          "affected": true,
+          "repair": true,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "2.0.0",
+              "matches": true,
+              "observed": "2.0.0",
+              "present": true,
+              "used": true,
+              "exposed": true,
+              "finding": "affected"
+            }
+          ],
+          "confidence": 1,
+          "relevance": 1,
+          "points": 9,
+          "needs_evidence": false
+        },
+        {
+          "asset": "island",
+          "tier": "production",
+          "state": "open",
+          "affected": true,
+          "repair": false,
+          "policy": "accepted-risk",
+          "until": "2026-01-17T10:00:00Z",
+          "history": [
+            {
+              "at": "2026-01-14T10:00:00Z",
+              "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+              "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+              "resolved": "2.0.0",
+              "matches": true,
+              "observed": "2.0.0",
+              "present": true,
+              "used": true,
+              "exposed": false,
+              "finding": "affected"
+            }
+          ],
+          "confidence": 0.8,
+          "relevance": 1,
+          "points": 0,
+          "needs_evidence": false
+        },
+        {
+          "asset": "vault",
+          "tier": "production",
+          "state": "inaccessible",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [],
+          "confidence": 0,
+          "relevance": 1,
+          "points": 0,
+          "needs_evidence": true
+        }
+      ],
+      "score": 9,
+      "coverage": 1,
+      "rank": 2,
+      "sensitivity": [
+        {
+          "asset": "canary",
+          "evidence": "Confirm the affected value and exposure",
+          "score": 18,
+          "rank": 1
+        },
+        {
+          "asset": "east",
+          "evidence": "Verify a fixed rollout",
+          "score": 0,
+          "rank": null
+        },
+        {
+          "asset": "island",
+          "evidence": "Revisit risk acceptance and confirm exposure",
+          "score": 18,
+          "rank": 1
+        },
+        {
+          "asset": "vault",
+          "evidence": "Confirm the affected value and exposure",
+          "score": 18,
+          "rank": 1
+        }
+      ],
+      "change": {
+        "proposal": "change-12",
+        "merged": null,
+        "action": "Review source fix",
+        "base": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+        "file": "package-lock.json",
+        "diff": "--- a/package-lock.json\n+++ b/package-lock.json\n@@ -6,7 +6,7 @@\n       \"version\": \"1.0.1\"\n     },\n     \"node_modules/ink-render\": {\n-      \"version\": \"2.0.0\"\n+      \"version\": \"2.0.1\"\n     },\n     \"node_modules/manual-kit\": {\n       \"version\": \"3.1.0\"\n",
+        "expected": "node_modules/ink-render version becomes 2.0.1. Other projected settings stay unchanged. Verify each deployment separately.",
+        "check": "Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.",
+        "source_check": "passed"
+      }
+    },
+    {
+      "id": "A7",
+      "target": "bucket.archive",
+      "impact": 7,
+      "affected_values": [
+        "shared"
+      ],
+      "fixed": "limited",
+      "head_value": "shared",
+      "reports": [
+        "s09"
+      ],
+      "assets": [
+        {
+          "asset": "warehouse",
+          "tier": "staging",
+          "state": "open",
+          "affected": true,
+          "repair": true,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+              "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+              "resolved": "shared",
+              "matches": true,
+              "observed": "shared",
+              "present": true,
+              "used": true,
+              "exposed": true,
+              "finding": "affected"
+            }
+          ],
+          "confidence": 1,
+          "relevance": 0.5,
+          "points": 3.5,
+          "needs_evidence": false
+        }
+      ],
+      "score": 3.5,
+      "coverage": 1,
+      "rank": 3,
+      "sensitivity": [
+        {
+          "asset": "warehouse",
+          "evidence": "Verify a fixed rollout",
+          "score": 0.0,
+          "rank": null
+        }
+      ],
+      "change": {
+        "proposal": null,
+        "merged": null,
+        "action": "Review source fix",
+        "base": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+        "file": "infrastructure.json",
+        "diff": "--- a/infrastructure.json\n+++ b/infrastructure.json\n@@ -1,7 +1,7 @@\n {\n   \"resources\": {\n     \"bucket.archive\": {\n-      \"access\": \"shared\"\n+      \"access\": \"limited\"\n     },\n     \"bucket.mirror\": {\n       \"access\": \"shared\"\n",
+        "expected": "bucket.archive access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.",
+        "check": "Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.",
+        "source_check": "passed"
+      }
+    },
+    {
+      "id": "M7",
+      "target": "bucket.mirror",
+      "impact": 7,
+      "affected_values": [
+        "shared"
+      ],
+      "fixed": "limited",
+      "head_value": "shared",
+      "reports": [
+        "s10"
+      ],
+      "assets": [
+        {
+          "asset": "warehouse",
+          "tier": "staging",
+          "state": "open",
+          "affected": true,
+          "repair": true,
+          "policy": "suppressed",
+          "until": "2026-01-18T10:00:00Z",
+          "history": [
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+              "revision": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+              "resolved": "shared",
+              "matches": true,
+              "observed": "shared",
+              "present": true,
+              "used": null,
+              "exposed": null,
+              "finding": "affected"
+            }
+          ],
+          "confidence": 0.6,
+          "relevance": 0.5,
+          "points": 2.1,
+          "needs_evidence": false
+        }
+      ],
+      "score": 2.1,
+      "coverage": 1,
+      "rank": 4,
+      "sensitivity": [
+        {
+          "asset": "warehouse",
+          "evidence": "Confirm exposure",
+          "score": 3.5,
+          "rank": 4
+        }
+      ],
+      "change": {
+        "proposal": null,
+        "merged": null,
+        "action": "Review source fix",
+        "base": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+        "file": "infrastructure.json",
+        "diff": "--- a/infrastructure.json\n+++ b/infrastructure.json\n@@ -4,7 +4,7 @@\n       \"access\": \"shared\"\n     },\n     \"bucket.mirror\": {\n-      \"access\": \"shared\"\n+      \"access\": \"limited\"\n     }\n   }\n }\n",
+        "expected": "bucket.mirror access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.",
+        "check": "Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.",
+        "source_check": "passed"
+      }
+    },
+    {
+      "id": "D8",
+      "target": "node_modules/manual-kit",
+      "impact": 8,
+      "affected_values": [
+        "3.1.0"
+      ],
+      "fixed": "3.1.1",
+      "head_value": "3.1.0",
+      "reports": [
+        "s05",
+        "s14"
+      ],
+      "assets": [
+        {
+          "asset": "east",
+          "tier": "production",
+          "state": "missing observation",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "3.1.0",
+              "matches": true,
+              "observed": null,
+              "present": null,
+              "used": null,
+              "exposed": null,
+              "finding": "missing observation"
+            }
+          ],
+          "confidence": 0,
+          "relevance": 1,
+          "points": 0,
+          "needs_evidence": true
+        },
+        {
+          "asset": "lab",
+          "tier": "staging",
+          "state": "unaffected",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-14T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "3.1.0",
+              "matches": true,
+              "observed": null,
+              "present": false,
+              "used": null,
+              "exposed": null,
+              "finding": "absent"
+            }
+          ],
+          "confidence": 0,
+          "relevance": 0.5,
+          "points": 0,
+          "needs_evidence": false
+        }
+      ],
+      "score": 0,
+      "coverage": 0,
+      "rank": null,
+      "sensitivity": [
+        {
+          "asset": "east",
+          "evidence": "Confirm the affected value and exposure",
+          "score": 8,
+          "rank": 3
+        }
+      ],
+      "change": {
+        "proposal": null,
+        "merged": null,
+        "action": "No immediate repair"
+      }
+    },
+    {
+      "id": "L10",
+      "target": "node_modules/rope-lib",
+      "impact": 10,
+      "affected_values": [
+        "4.0.0"
+      ],
+      "fixed": "4.0.2",
+      "head_value": "4.0.2",
+      "reports": [],
+      "assets": [
+        {
+          "asset": "east",
+          "tier": "production",
+          "state": "unaffected",
+          "affected": false,
+          "repair": false,
+          "policy": null,
+          "until": null,
+          "history": [
+            {
+              "at": "2026-01-15T10:00:00Z",
+              "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+              "revision": "8dc6150b7c97ce322ac51a9b159810eac8095f78",
+              "resolved": "4.0.2",
+              "matches": false,
+              "observed": "4.0.2",
+              "present": true,
+              "used": null,
+              "exposed": null,
+              "finding": "fixed"
+            }
+          ],
+          "confidence": 0,
+          "relevance": 1,
+          "points": 0,
+          "needs_evidence": false
+        }
+      ],
+      "score": 0,
+      "coverage": 0,
+      "rank": null,
+      "sensitivity": [],
+      "change": {
+        "proposal": null,
+        "merged": null,
+        "action": "No immediate repair"
+      }
+    }
+  ],
+  "first": "C5"
+}

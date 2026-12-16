@@ -1,0 +1,11 @@
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -3,7 +3,7 @@
+   "name": "harbor",
+   "packages": {
+     "node_modules/bay-codec": {
+-      "version": "1.0.0"
++      "version": "1.0.1"
+     },
+     "node_modules/ink-render": {
+       "version": "2.0.0"

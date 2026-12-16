@@ -1,0 +1,11 @@
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -6,7 +6,7 @@
+       "version": "1.0.1"
+     },
+     "node_modules/ink-render": {
+-      "version": "2.0.0"
++      "version": "2.0.1"
+     },
+     "node_modules/manual-kit": {
+       "version": "3.1.0"

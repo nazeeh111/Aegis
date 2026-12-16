@@ -1,0 +1,516 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <title>Aegis · example/harbor</title><style>:root {
+  --ink:#1d2b31; --muted:#556770; --accent:#076761; --line:#dbe2e4;
+  --light:#f4f7f8; --action:#a43c1a;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink); font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol{margin:0}
+header,main{max-width:1480px;margin:auto;padding:0 4%}
+header{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line);min-height:72px}
+header b{font-size:24px;letter-spacing:-1px;border-left:5px double var(--accent);padding-left:12px}
+time{margin-left:auto}
+time,header span,.meta,code,pre,small,nav strong{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
+main{display:grid;grid-template-columns:272px minmax(0,1fr);gap:5%;padding-block:36px 64px}
+aside{font-size:14px}
+h1{font-size:21px;letter-spacing:-.5px;margin-bottom:16px}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.2;margin:4px 0 8px;overflow-wrap:anywhere}
+h3{font-size:17px;letter-spacing:-.3px}
+aside h3{margin:24px 0 8px}
+a{color:var(--accent);text-underline-offset:3px}
+nav a{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;padding:12px;
+  text-decoration:none;border-radius:8px;color:var(--ink);margin:4px 0}
+nav a:hover,summary:hover,select:hover{background:var(--light)}
+nav a[aria-current=true]{background:#e4f2f0;color:#005750}
+nav b{overflow-wrap:anywhere;font-size:15px}
+nav i{height:4px;display:block;background:var(--accent);margin-top:8px;border-radius:2px}
+nav small,nav span,time,.meta,.hint,aside p,aside ul{color:var(--muted)}
+small{display:block}
+aside p,aside ul{margin-bottom:16px}
+aside ul,article ul,ol{padding-left:20px}
+li{margin-bottom:8px;overflow-wrap:anywhere}
+p{margin:8px 0;overflow-wrap:anywhere}
+.action{font-size:18px;color:var(--accent);font-weight:550}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);
+  margin:24px 0 32px;padding:16px 0;gap:12px;color:var(--muted);font-size:14px}
+.steps strong{display:block;color:var(--ink);overflow-wrap:anywhere;font-size:16px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+label,.hint{font-size:13px}
+select{margin-left:8px;padding:6px;background:white;color:inherit;border:1px solid #acbabe;border-radius:6px;font:inherit}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--light);color:var(--muted);font-size:13px}
+td:last-child,th:last-child{text-align:right}
+td:first-child{min-width:100px}
+.act .state,.minus{color:var(--action)}
+.gap .state{color:#805c09}
+.settled .state,.plus{color:var(--accent)}
+summary{cursor:pointer;font-weight:600;border-radius:4px}
+.trace{width:min(360px,70vw);padding:12px;background:var(--light);margin-top:8px;font-size:13px}
+.trace ol,.fold ol,.fold ul{margin-top:12px}
+.hint{margin:12px 0 24px}
+.fold{border-top:1px solid var(--line);padding:16px 0}
+.fold summary{font-size:16px}
+aside .fold{margin-top:20px;border-bottom:1px solid var(--line)}
+aside .fold summary{font-size:14px}
+code{overflow-wrap:anywhere}
+pre{overflow:auto;padding:16px;background:var(--light);border-radius:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1050px){main{gap:3%;grid-template-columns:224px minmax(0,1fr)}}
+@media(max-width:850px){
+  header{flex-wrap:wrap;gap:8px 16px;padding-block:12px}
+  time{margin:0}
+  main{display:flex;flex-direction:column;gap:24px;padding-block:20px}
+  aside{display:contents}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav a{margin:0;padding:8px;gap:4px}
+  nav b{font-size:14px}
+  nav strong{font-size:12px}
+  h1,aside h3,aside ul,aside p,aside .fold{margin:0}
+  aside>*:not(nav,h1){order:2}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  article{scroll-margin-top:12px}
+}
+</style>
+    <header><b>Aegis</b><span>example/harbor &nbsp; / &nbsp; 75df3912eb</span>
+    <time>2026-01-16T08:00:00Z · 48h window</time></header>
+    <main><aside><h1>Repair order</h1><nav><a href="#repair-R9"><span>1</span><div>
+      <b>ink-render</b><small>R9 · 2 to act on</small>
+      <i style="width:100.0%"></i></div><strong>18</strong></a><a href="#repair-C5"><span>2</span><div>
+      <b>bay-codec</b><small>C5 · 2 to act on</small>
+      <i style="width:38.9%"></i></div><strong>7</strong></a><a href="#repair-A7"><span>3</span><div>
+      <b>bucket.archive</b><small>A7 · 1 to act on</small>
+      <i style="width:19.4%"></i></div><strong>3.5</strong></a><a href="#repair-M7"><span>4</span><div>
+      <b>bucket.mirror</b><small>M7 · 1 to act on</small>
+      <i style="width:11.7%"></i></div><strong>2.1</strong></a><a href="#repair-D8"><span>–</span><div>
+      <b>manual-kit</b><small>D8 · 0 to act on</small>
+      <i style="width:0.0%"></i></div><strong>0</strong></a><a href="#repair-L10"><span>–</span><div>
+      <b>rope-lib</b><small>L10 · 0 to act on</small>
+      <i style="width:0.0%"></i></div><strong>0</strong></a></nav>
+    <details class="fold"><summary>How scores work</summary>
+    <p>Impact × sum of confidence × relevance across actionable deployments.
+    Exposed 1, used 0.8, present 0.6. Production 1, staging 0.5.</p>
+    <p>Accepted risk defers action. Suppression leaves priority intact. Gaps contribute zero.</p></details>
+    <h3>Visibility gaps · 1</h3><ul><li>vault · R9 (inaccessible)</li></ul>
+    <h3>Maintainer decisions</h3><p>Approve compatibility and configuration changes. Choose rollout order.
+    Refresh missing records and review exceptions before expiry.</p>
+    <a href="./evidence.json" download>Save evidence JSON</a></aside>
+    <section><article id="repair-R9">
+      <div class="meta">R9 &nbsp; / &nbsp; Impact 9 of 10 &nbsp; / &nbsp; 18 points</div>
+      <h2>ink-render</h2><p class="action">Review source fix · canary, east</p>
+      <p><code>node_modules/ink-render</code> &nbsp; 2.0.0 → 2.0.1</p>
+      <div class="steps"><div>Proposal<strong>change-12</strong></div>
+        <div>Merge<strong>Unverified</strong></div>
+        <div>At head<strong>2.0.0</strong></div>
+        <div>Needs action<strong>2 of 4</strong></div></div>
+      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for R9">
+        <option value="">All assets</option><option value="act">Needs action</option>
+        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
+        <option value="defer">Deferred</option></select></label></div>
+      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
+        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="act"><td><details><summary>canary</summary>
+    <div class="trace">production · Relevance 1 · Confidence 1
+    <ol><li><b>2026-01-11T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T10:00:00Z</b> · missing observation
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 2.0.0 · Observed —
+          · Present — · Used — · Exposed —</li><li><b>2026-01-15T20:00:00Z</b> · affected
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed Yes</li></ol></div></details></td>
+    <td class="state">open</td><td><code>75df3912</code></td>
+    <td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>9</td></tr><tr class="act"><td><details><summary>east</summary>
+    <div class="trace">production · Relevance 1 · Confidence 1
+    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed Yes</li><li><b>2026-01-15T18:00:00Z</b> · affected
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed Yes</li></ol></div></details></td>
+    <td class="state">open</td><td><code>75df3912</code></td>
+    <td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>9</td></tr><tr class="defer"><td><details><summary>island</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0.8
+    <ol><li><b>2026-01-14T10:00:00Z</b> · affected
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
+    <td class="state">open · accepted-risk until 2026-01-17T10:00:00Z</td><td><code>75df3912</code></td>
+    <td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="gap"><td><details><summary>vault</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0
+    No observation available.</div></details></td>
+    <td class="state">inaccessible</td><td><code>—</code></td>
+    <td>—</td><td>—</td><td>—</td><td>—</td><td>0</td></tr></tbody></table></div>
+      <p class="empty" hidden>No assets in this view.</p>
+      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
+      <details class="fold"><summary>Review patch and checks</summary>
+      <p>node_modules/ink-render version becomes 2.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code></p>
+      <pre><span class="minus">--- a/package-lock.json</span>
+<span class="plus">+++ b/package-lock.json</span>
+<span class="">@@ -6,7 +6,7 @@</span>
+<span class="">       &quot;version&quot;: &quot;1.0.1&quot;</span>
+<span class="">     },</span>
+<span class="">     &quot;node_modules/ink-render&quot;: {</span>
+<span class="minus">-      &quot;version&quot;: &quot;2.0.0&quot;</span>
+<span class="plus">+      &quot;version&quot;: &quot;2.0.1&quot;</span>
+<span class="">     },</span>
+<span class="">     &quot;node_modules/manual-kit&quot;: {</span>
+<span class="">       &quot;version&quot;: &quot;3.1.0&quot;</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
+      <p>In-memory source check passed · <a href="./R9.patch" download>Save patch</a></p>
+      <code>python3 -m aegis BUNDLE --check R9 TREE</code></details>
+      <details class="fold" open><summary>What could change the ranking?</summary>
+        <ul><li>Verify a fixed rollout on <b>canary</b> → 9 points,
+                      rank 1</li><li>Verify a fixed rollout on <b>east</b> → 9 points,
+                      rank 1</li><li>Revisit risk acceptance and confirm exposure on <b>island</b> → 27 points,
+                      rank 1</li><li>Confirm the affected value and exposure on <b>vault</b> → 27 points,
+                      rank 1</li></ul>
+        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
+      <details class="fold"><summary>Scanner evidence · 5 matched source</summary>
+      <ol><li><b>s03 · tide · east</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/ink-render · 2.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s04 · shoal · east</b> · closed · 2026-01-15T09:00:00Z
+        <br>matched source · node_modules/ink-render · 2.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s11 · tide · vault</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/ink-render · 2.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s15 · tide · island</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/ink-render · 2.0.0
+        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li><li><b>s16 · tide · canary</b> · closed · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/ink-render · 2.0.0
+        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li></ol></details>
+    </article><article id="repair-C5">
+      <div class="meta">C5 &nbsp; / &nbsp; Impact 5 of 10 &nbsp; / &nbsp; 7 points</div>
+      <h2>bay-codec</h2><p class="action">Roll out fixed source · edge, west</p>
+      <p><code>node_modules/bay-codec</code> &nbsp; 1.0.0 → 1.0.1</p>
+      <div class="steps"><div>Proposal<strong>change-11</strong></div>
+        <div>Merge<strong>75df3912eb</strong></div>
+        <div>At head<strong>1.0.1</strong></div>
+        <div>Needs action<strong>2 of 6</strong></div></div>
+      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for C5">
+        <option value="">All assets</option><option value="act">Needs action</option>
+        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
+        <option value="defer">Deferred</option></select></label></div>
+      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
+        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="settled"><td><details><summary>east</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0
+    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed Yes</li><li><b>2026-01-15T18:00:00Z</b> · fixed
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
+    <td class="state">closed</td><td><code>75df3912</code></td>
+    <td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="act"><td><details><summary>edge</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0.6
+    <ol><li><b>2026-01-07T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-09T10:00:00Z</b> · fixed
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T21:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used — · Exposed —</li></ol></div></details></td>
+    <td class="state">reopened</td><td><code>8dc6150b</code></td>
+    <td>Yes</td><td>Yes</td><td>—</td><td>—</td><td>3</td></tr><tr class="settled"><td><details><summary>lab</summary>
+    <div class="trace">staging · Relevance 0.5 · Confidence 0
+    <ol><li><b>2026-01-14T10:00:00Z</b> · absent
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed —
+          · Present No · Used — · Exposed —</li></ol></div></details></td>
+    <td class="state">unaffected</td><td><code>8dc6150b</code></td>
+    <td>Yes</td><td>No</td><td>—</td><td>—</td><td>0</td></tr><tr class="settled"><td><details><summary>north</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0
+    <ol><li><b>2026-01-11T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-14T10:00:00Z</b> · fixed
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
+    <td class="state">closed</td><td><code>75df3912</code></td>
+    <td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="settled"><td><details><summary>south</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0
+    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T19:00:00Z</b> · fixed
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
+    <td class="state">closed</td><td><code>75df3912</code></td>
+    <td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="act"><td><details><summary>west</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0.8
+    <ol><li><b>2026-01-10T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-13T10:00:00Z</b> · fixed
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T10:00:00Z</b> · affected
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
+    <td class="state">reopened</td><td><code>8dc6150b</code></td>
+    <td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>4</td></tr></tbody></table></div>
+      <p class="empty" hidden>No assets in this view.</p>
+      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
+      <details class="fold"><summary>Review patch and checks</summary>
+      <p>node_modules/bay-codec version becomes 1.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code></p>
+      <pre><span class="minus">--- a/package-lock.json</span>
+<span class="plus">+++ b/package-lock.json</span>
+<span class="">@@ -3,7 +3,7 @@</span>
+<span class="">   &quot;name&quot;: &quot;harbor&quot;,</span>
+<span class="">   &quot;packages&quot;: {</span>
+<span class="">     &quot;node_modules/bay-codec&quot;: {</span>
+<span class="minus">-      &quot;version&quot;: &quot;1.0.0&quot;</span>
+<span class="plus">+      &quot;version&quot;: &quot;1.0.1&quot;</span>
+<span class="">     },</span>
+<span class="">     &quot;node_modules/ink-render&quot;: {</span>
+<span class="">       &quot;version&quot;: &quot;2.0.0&quot;</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
+      <p>In-memory source check passed · <a href="./C5.patch" download>Save patch</a></p>
+      <code>python3 -m aegis BUNDLE --check C5 TREE</code></details>
+      <details class="fold" open><summary>What could change the ranking?</summary>
+        <ul><li>Confirm exposure on <b>edge</b> → 9 points,
+                      rank 2</li><li>Confirm exposure on <b>west</b> → 8 points,
+                      rank 2</li></ul>
+        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
+      <details class="fold"><summary>Scanner evidence · 6 matched source</summary>
+      <ol><li><b>s01 · tide · east</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/bay-codec · 1.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s02 · shoal · east</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/bay-codec · 1.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s07 · tide · west</b> · closed · 2026-01-13T09:00:00Z
+        <br>no advisory match · node_modules/bay-codec · 1.0.1
+        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li><li><b>s08 · tide · north</b> · open · 2026-01-11T09:00:00Z
+        <br>matched source · node_modules/bay-codec · 1.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s12 · tide · edge</b> · closed · 2026-01-09T09:00:00Z
+        <br>no advisory match · node_modules/bay-codec · 1.0.1
+        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li><li><b>s13 · tide · lab</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/bay-codec · 1.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s17 · tide · south</b> · open · 2026-01-15T09:00:00Z
+        <br>matched source · node_modules/bay-codec · 1.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s18 · shoal · west</b> · open · 2026-01-15T09:00:00Z
+        <br>matched source · node_modules/bay-codec · 1.0.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li></ol></details>
+    </article><article id="repair-A7">
+      <div class="meta">A7 &nbsp; / &nbsp; Impact 7 of 10 &nbsp; / &nbsp; 3.5 points</div>
+      <h2>bucket.archive</h2><p class="action">Review source fix · warehouse</p>
+      <p><code>bucket.archive</code> &nbsp; shared → limited</p>
+      <div class="steps"><div>Proposal<strong>Local diff</strong></div>
+        <div>Merge<strong>Unverified</strong></div>
+        <div>At head<strong>shared</strong></div>
+        <div>Needs action<strong>1 of 1</strong></div></div>
+      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for A7">
+        <option value="">All assets</option><option value="act">Needs action</option>
+        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
+        <option value="defer">Deferred</option></select></label></div>
+      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
+        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="act"><td><details><summary>warehouse</summary>
+    <div class="trace">staging · Relevance 0.5 · Confidence 1
+    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved shared · Observed shared
+          · Present Yes · Used Yes · Exposed Yes</li></ol></div></details></td>
+    <td class="state">open</td><td><code>75df3912</code></td>
+    <td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>3.5</td></tr></tbody></table></div>
+      <p class="empty" hidden>No assets in this view.</p>
+      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
+      <details class="fold"><summary>Review patch and checks</summary>
+      <p>bucket.archive access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code></p>
+      <pre><span class="minus">--- a/infrastructure.json</span>
+<span class="plus">+++ b/infrastructure.json</span>
+<span class="">@@ -1,7 +1,7 @@</span>
+<span class=""> {</span>
+<span class="">   &quot;resources&quot;: {</span>
+<span class="">     &quot;bucket.archive&quot;: {</span>
+<span class="minus">-      &quot;access&quot;: &quot;shared&quot;</span>
+<span class="plus">+      &quot;access&quot;: &quot;limited&quot;</span>
+<span class="">     },</span>
+<span class="">     &quot;bucket.mirror&quot;: {</span>
+<span class="">       &quot;access&quot;: &quot;shared&quot;</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
+      <p>In-memory source check passed · <a href="./A7.patch" download>Save patch</a></p>
+      <code>python3 -m aegis BUNDLE --check A7 TREE</code></details>
+      <details class="fold" open><summary>What could change the ranking?</summary>
+        <ul><li>Verify a fixed rollout on <b>warehouse</b> → 0 points,
+                      off queue</li></ul>
+        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
+      <details class="fold"><summary>Scanner evidence · 1 matched source</summary>
+      <ol><li><b>s09 · tide · warehouse</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · bucket.archive · shared
+        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li></ol></details>
+    </article><article id="repair-M7">
+      <div class="meta">M7 &nbsp; / &nbsp; Impact 7 of 10 &nbsp; / &nbsp; 2.1 points</div>
+      <h2>bucket.mirror</h2><p class="action">Review source fix · warehouse</p>
+      <p><code>bucket.mirror</code> &nbsp; shared → limited</p>
+      <div class="steps"><div>Proposal<strong>Local diff</strong></div>
+        <div>Merge<strong>Unverified</strong></div>
+        <div>At head<strong>shared</strong></div>
+        <div>Needs action<strong>1 of 1</strong></div></div>
+      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for M7">
+        <option value="">All assets</option><option value="act">Needs action</option>
+        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
+        <option value="defer">Deferred</option></select></label></div>
+      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
+        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="act"><td><details><summary>warehouse</summary>
+    <div class="trace">staging · Relevance 0.5 · Confidence 0.6
+    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved shared · Observed shared
+          · Present Yes · Used — · Exposed —</li></ol></div></details></td>
+    <td class="state">open · suppressed until 2026-01-18T10:00:00Z</td><td><code>75df3912</code></td>
+    <td>Yes</td><td>Yes</td><td>—</td><td>—</td><td>2.1</td></tr></tbody></table></div>
+      <p class="empty" hidden>No assets in this view.</p>
+      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
+      <details class="fold"><summary>Review patch and checks</summary>
+      <p>bucket.mirror access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code></p>
+      <pre><span class="minus">--- a/infrastructure.json</span>
+<span class="plus">+++ b/infrastructure.json</span>
+<span class="">@@ -4,7 +4,7 @@</span>
+<span class="">       &quot;access&quot;: &quot;shared&quot;</span>
+<span class="">     },</span>
+<span class="">     &quot;bucket.mirror&quot;: {</span>
+<span class="minus">-      &quot;access&quot;: &quot;shared&quot;</span>
+<span class="plus">+      &quot;access&quot;: &quot;limited&quot;</span>
+<span class="">     }</span>
+<span class="">   }</span>
+<span class=""> }</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
+      <p>In-memory source check passed · <a href="./M7.patch" download>Save patch</a></p>
+      <code>python3 -m aegis BUNDLE --check M7 TREE</code></details>
+      <details class="fold" open><summary>What could change the ranking?</summary>
+        <ul><li>Confirm exposure on <b>warehouse</b> → 3.5 points,
+                      rank 4</li></ul>
+        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
+      <details class="fold"><summary>Scanner evidence · 1 matched source</summary>
+      <ol><li><b>s10 · tide · warehouse</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · bucket.mirror · shared
+        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li></ol></details>
+    </article><article id="repair-D8">
+      <div class="meta">D8 &nbsp; / &nbsp; Impact 8 of 10 &nbsp; / &nbsp; 0 points</div>
+      <h2>manual-kit</h2><p class="action">No immediate repair</p>
+      <p><code>node_modules/manual-kit</code> &nbsp; 3.1.0 → 3.1.1</p>
+      <div class="steps"><div>Proposal<strong>None</strong></div>
+        <div>Merge<strong>Unverified</strong></div>
+        <div>At head<strong>3.1.0</strong></div>
+        <div>Needs action<strong>0 of 2</strong></div></div>
+      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for D8">
+        <option value="">All assets</option><option value="act">Needs action</option>
+        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
+        <option value="defer">Deferred</option></select></label></div>
+      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
+        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="settled"><td><details><summary>east</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0
+    <ol><li><b>2026-01-15T10:00:00Z</b> · missing observation
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 3.1.0 · Observed —
+          · Present — · Used — · Exposed —</li><li><b>2026-01-15T18:00:00Z</b> · absent
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 3.1.0 · Observed —
+          · Present No · Used — · Exposed —</li></ol></div></details></td>
+    <td class="state">unaffected</td><td><code>75df3912</code></td>
+    <td>Yes</td><td>No</td><td>—</td><td>—</td><td>0</td></tr><tr class="settled"><td><details><summary>lab</summary>
+    <div class="trace">staging · Relevance 0.5 · Confidence 0
+    <ol><li><b>2026-01-14T10:00:00Z</b> · absent
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 3.1.0 · Observed —
+          · Present No · Used — · Exposed —</li></ol></div></details></td>
+    <td class="state">unaffected</td><td><code>8dc6150b</code></td>
+    <td>Yes</td><td>No</td><td>—</td><td>—</td><td>0</td></tr></tbody></table></div>
+      <p class="empty" hidden>No assets in this view.</p>
+      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
+      
+      <details class="fold" open><summary>What could change the ranking?</summary>
+        <ul><li>No pending evidence in this scope.</li></ul>
+        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
+      <details class="fold"><summary>Scanner evidence · 2 matched source</summary>
+      <ol><li><b>s05 · tide · east</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/manual-kit · 3.1.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s14 · tide · lab</b> · open · 2026-01-14T09:00:00Z
+        <br>matched source · node_modules/manual-kit · 3.1.0
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li></ol></details>
+    </article><article id="repair-L10">
+      <div class="meta">L10 &nbsp; / &nbsp; Impact 10 of 10 &nbsp; / &nbsp; 0 points</div>
+      <h2>rope-lib</h2><p class="action">No immediate repair</p>
+      <p><code>node_modules/rope-lib</code> &nbsp; 4.0.0 → 4.0.2</p>
+      <div class="steps"><div>Proposal<strong>None</strong></div>
+        <div>Merge<strong>Unverified</strong></div>
+        <div>At head<strong>4.0.2</strong></div>
+        <div>Needs action<strong>0 of 1</strong></div></div>
+      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for L10">
+        <option value="">All assets</option><option value="act">Needs action</option>
+        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
+        <option value="defer">Deferred</option></select></label></div>
+      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
+        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="settled"><td><details><summary>east</summary>
+    <div class="trace">production · Relevance 1 · Confidence 0
+    <ol><li><b>2026-01-15T10:00:00Z</b> · fixed
+          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
+          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
+          <br>Resolved 4.0.2 · Observed 4.0.2
+          · Present Yes · Used — · Exposed —</li><li><b>2026-01-15T18:00:00Z</b> · fixed
+          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
+          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
+          <br>Resolved 4.0.2 · Observed 4.0.2
+          · Present Yes · Used — · Exposed —</li></ol></div></details></td>
+    <td class="state">unaffected</td><td><code>75df3912</code></td>
+    <td>No</td><td>Yes</td><td>—</td><td>—</td><td>0</td></tr></tbody></table></div>
+      <p class="empty" hidden>No assets in this view.</p>
+      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
+      
+      <details class="fold" open><summary>What could change the ranking?</summary>
+        <ul><li>No pending evidence in this scope.</li></ul>
+        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
+      <details class="fold"><summary>Scanner evidence · 0 matched source</summary>
+      <ol><li><b>s06 · tide · east</b> · open · 2026-01-14T09:00:00Z
+        <br>no advisory match · node_modules/rope-lib · 4.0.2
+        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li></ol></details>
+    </article></section></main>
+    <script>
+    const articles = [...document.querySelectorAll('article')];
+    function selectRepair() {
+      const chosen = articles.find(a => '#' + a.id === location.hash) || articles[0];
+      for (const item of articles) item.hidden = item !== chosen;
+      document.querySelectorAll('nav a').forEach(link => {
+        link.setAttribute('aria-current', String(link.hash === '#' + chosen.id));
+      });
+    }
+    window.addEventListener('hashchange', selectRepair);
+    selectRepair();
+    document.querySelectorAll('select').forEach(menu => menu.onchange = () => {
+      const panel = menu.closest('article');
+      const rows = [...panel.querySelectorAll('tbody tr')];
+      rows.forEach(row => row.hidden = !!menu.value && !row.classList.contains(menu.value));
+      panel.querySelector('.empty').hidden = rows.some(row => !row.hidden);
+    });
+    </script></html>

@@ -1,0 +1,11 @@
+--- a/infrastructure.json
++++ b/infrastructure.json
+@@ -4,7 +4,7 @@
+       "access": "shared"
+     },
+     "bucket.mirror": {
+-      "access": "shared"
++      "access": "limited"
+     }
+   }
+ }
