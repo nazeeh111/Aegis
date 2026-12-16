@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-FKiWWAPWWOhnjNThlDHNRliYbzIkkeA6luZpx0Fbqgg='; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-JVVsrJjdC54sKn8iRzJMeZOyARMHgwlA1ac1koJQczY='; base-uri 'none'; form-action 'none'">
     <title>Aegis · example/harbor</title><style>:root {
   --ink:#172932; --quiet:#54636c; --line:#dfe6e9; --wash:#f6f8f9;
   --sea:#016a60; --tint:#def2ed; --rust:#953913; --ochre:#7c560c; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -58,6 +58,8 @@ nav span,nav strong,.tools strong{font:600 13px var(--mono)}
 nav span{color:var(--quiet)}
 nav small{display:block;margin:2px 0 4px}
 nav i{display:block;height:3px;background:var(--sea);border-radius:2px}
+.cutoff>*{display:block}
+.score-changes{display:flex;gap:24px;color:var(--sea);margin:12px 0;flex-wrap:wrap}
 nav a:hover,.tools a:hover,.exports a:hover{background:#e6eeef}
 .tools{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
 .tools a{padding:10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:550}
@@ -166,9 +168,8 @@ section[data-view]{margin-top:24px}
   .tools a{font-size:13px;padding:6px 4px;gap:5px}
   .tools svg{width:15px}
   .cutoff{margin:0;padding:4px;font-size:12px;border:0}
-  .cutoff br{display:none}
-  .cutoff br:after{content:" "}
   .cutoff{display:flex;flex-wrap:wrap;gap:0 10px}
+  .cutoff span:first-child{display:none}
   .content{padding:20px 16px 48px}
 }
 @media(max-width:680px){
@@ -236,7 +237,7 @@ section[data-view]{margin-top:24px}
         <span>–</span><div><b>rope-lib</b><small>L10 · No action</small>
         <i style="width:0.00%"></i></div><strong>0</strong></a></nav><p class="nohits" hidden>No matching repairs</p></details>
     <div class="tools"><a href="#changes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg> Snapshot changes <strong>7</strong></a><a href="#gaps"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 17H2ZM12 9v4m0 3v.1"/></svg>Visibility gaps <strong>1</strong></a><a href="#exceptions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-9-5v5l4 2"/></svg>Risk & suppression <strong>2</strong></a><a href="#priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</a></div>
-    <div class="cutoff">Evidence cutoff<br>16 Jan 2026 · 08:00 UTC<br>48 h freshness window</div></aside>
+    <div class="cutoff"><span>Evidence cutoff</span> <time>16 Jan 2026 · 08:00 UTC</time> <span>48 h window</span></div></aside>
     <div class="content"><article id="repair-R9" data-repair="R9">
       <div class="meta"><span>Priority 1</span> R9 <i></i> Impact 9/10 <i></i> 18 points</div>
       <h2>Upgrade ink-render to 2.0.1</h2><p class="lead">Needs action · canary, east</p>
@@ -295,7 +296,7 @@ section[data-view]{margin-top:24px}
     <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>island</b><span class="status defer">Open · accepted-risk</span>
     <span class="rev"><code>75df3912</code>
     <small>2.0.0</small></span>
-    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Exposed · No"><i>Exposed</i><span class="sr">No</span>×</span><strong>0</strong></summary><div class="trace"><strong>Review the risk acceptance before 2026-01-17T10:00:00Z. The asset remains affected.</strong><p>accepted-risk until 17 Jan 2026 · 10:00 UTC</p>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Exposed · No"><i>Exposed</i><span class="sr">No</span>×</span><strong>0</strong></summary><div class="trace"><strong>Review the risk acceptance before expiry. The asset remains affected.</strong><p>accepted-risk until 17 Jan 2026 · 10:00 UTC</p>
        <p>Production · Relevance 1 · Confidence 0.8</p>
        <ol><li><b>14 Jan 2026 · 10:00 UTC</b> · affected
           <div>Resolved 2.0.0 · Observed 2.0.0
@@ -303,7 +304,7 @@ section[data-view]{margin-top:24px}
           <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
           <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
       <p class="empty" hidden>No deployments in this view.</p>
-      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      <p class="legend">Expand a deployment to trace its artifacts. Match compares the resolved source value to the advisory.
       ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
       <a class="button" href="./R9.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
       <p>Check compatibility and configuration intent before approving this change.</p><p>node_modules/ink-render version becomes 2.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
@@ -445,7 +446,7 @@ section[data-view]{margin-top:24px}
           <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
           <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
       <p class="empty" hidden>No deployments in this view.</p>
-      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      <p class="legend">Expand a deployment to trace its artifacts. Match compares the resolved source value to the advisory.
       ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
       <a class="button" href="./C5.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
       <p>Reference only. The source already contains this fix. Verify the built artifact and roll it out to the remaining deployments.</p><p>node_modules/bay-codec version becomes 1.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
@@ -518,7 +519,7 @@ section[data-view]{margin-top:24px}
           <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
           <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
       <p class="empty" hidden>No deployments in this view.</p>
-      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      <p class="legend">Expand a deployment to trace its artifacts. Match compares the resolved source value to the advisory.
       ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
       <a class="button" href="./A7.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
       <p>Check compatibility and configuration intent before approving this change.</p><p>bucket.archive access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
@@ -570,7 +571,7 @@ section[data-view]{margin-top:24px}
           <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
           <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
       <p class="empty" hidden>No deployments in this view.</p>
-      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      <p class="legend">Expand a deployment to trace its artifacts. Match compares the resolved source value to the advisory.
       ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
       <a class="button" href="./M7.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
       <p>Check compatibility and configuration intent before approving this change.</p><p>bucket.mirror access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
@@ -636,7 +637,7 @@ section[data-view]{margin-top:24px}
           <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
           <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
       <p class="empty" hidden>No deployments in this view.</p>
-      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      <p class="legend">Expand a deployment to trace its artifacts. Match compares the resolved source value to the advisory.
       ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="scanners"><h3>Scanner evidence</h3>
         <p>2 of 2 reports match this cause in source. Duplicates contribute no extra points.
         Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s05 · tide</b>
@@ -678,7 +679,7 @@ section[data-view]{margin-top:24px}
           <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
           <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
       <p class="empty" hidden>No deployments in this view.</p>
-      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      <p class="legend">Expand a deployment to trace its artifacts. Match compares the resolved source value to the advisory.
       ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="scanners"><h3>Scanner evidence</h3>
         <p>0 of 1 reports match this cause in source. Duplicates contribute no extra points.
         Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s06 · tide</b>
@@ -689,25 +690,26 @@ section[data-view]{margin-top:24px}
     <section id="changes"><h2>Snapshot changes</h2>
     <p>15 Jan 2026 · 12:00 UTC → 16 Jan 2026 · 08:00 UTC</p>
     <h3>First repair · C5 → R9</h3>
+    <div class="score-changes"><span><b>R9</b> 9 → 18 pts</span><span><b>C5</b> 13 → 7 pts</span></div>
     <p>Each snapshot is scored separately. Leaving scope never counts as a closure.</p>
     <details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · east</b>
-                        open → closed</summary><p>Observed · <code>1.0.0</code> → <code>1.0.1</code></p><p>Exposed · <code>True</code> → <code>False</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p><p>Points · <code>5</code> → <code>0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · edge</b>
-                        stale → reopened</summary><p>Observed · <code>1.0.1</code> → <code>1.0.0</code></p><p>Used · <code>True</code> → <code>—</code></p><p>Exposed · <code>False</code> → <code>—</code></p><p>Digest · <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code> → <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></p><p>Points · <code>0</code> → <code>3.0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · south</b>
-                        open → closed</summary><p>Observed · <code>1.0.0</code> → <code>1.0.1</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p><p>Points · <code>4.0</code> → <code>0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>D8 · east</b>
-                        missing observation → unaffected</summary><p>Present · <code>—</code> → <code>False</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>L10 · east</b>
-                        unaffected · evidence changed</summary><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>R9 · canary</b>
-                        missing observation → open</summary><p>Observed · <code>—</code> → <code>2.0.0</code></p><p>Present · <code>—</code> → <code>True</code></p><p>Used · <code>—</code> → <code>True</code></p><p>Exposed · <code>—</code> → <code>True</code></p><p>Points · <code>0</code> → <code>9</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>R9 · east</b>
-                        open · evidence changed</summary><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details></section><section id="gaps"><h2>Visibility gaps</h2><div class="attention"><div class="between"><a href="#repair-R9" data-jump="vault">
+                        open → closed</summary><p>Observed at · <code>2026-01-15T10:00:00Z</code> → <code>2026-01-15T18:00:00Z</code></p><p>Matches · <code>True</code> → <code>False</code></p><p>Observed · <code>1.0.0</code> → <code>1.0.1</code></p><p>Exposed · <code>True</code> → <code>False</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p><p>Points · <code>5</code> → <code>0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · edge</b>
+                        stale → reopened</summary><p>Observed at · <code>2026-01-09T10:00:00Z</code> → <code>2026-01-15T21:00:00Z</code></p><p>Matches · <code>False</code> → <code>True</code></p><p>Observed · <code>1.0.1</code> → <code>1.0.0</code></p><p>Used · <code>True</code> → <code>—</code></p><p>Exposed · <code>False</code> → <code>—</code></p><p>Digest · <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code> → <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></p><p>Points · <code>0</code> → <code>3.0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · south</b>
+                        open → closed</summary><p>Observed at · <code>2026-01-15T10:00:00Z</code> → <code>2026-01-15T19:00:00Z</code></p><p>Matches · <code>True</code> → <code>False</code></p><p>Observed · <code>1.0.0</code> → <code>1.0.1</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p><p>Points · <code>4.0</code> → <code>0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>D8 · east</b>
+                        missing observation → unaffected</summary><p>Observed at · <code>2026-01-15T10:00:00Z</code> → <code>2026-01-15T18:00:00Z</code></p><p>Present · <code>—</code> → <code>False</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>L10 · east</b>
+                        unaffected · evidence changed</summary><p>Observed at · <code>2026-01-15T10:00:00Z</code> → <code>2026-01-15T18:00:00Z</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>R9 · canary</b>
+                        missing observation → open</summary><p>Observed at · <code>2026-01-15T10:00:00Z</code> → <code>2026-01-15T20:00:00Z</code></p><p>Observed · <code>—</code> → <code>2.0.0</code></p><p>Present · <code>—</code> → <code>True</code></p><p>Used · <code>—</code> → <code>True</code></p><p>Exposed · <code>—</code> → <code>True</code></p><p>Points · <code>0</code> → <code>9</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>R9 · east</b>
+                        open · evidence changed</summary><p>Observed at · <code>2026-01-15T10:00:00Z</code> → <code>2026-01-15T18:00:00Z</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details></section><section id="gaps"><h2>Visibility gaps</h2><div class="attention"><div class="between"><a href="#repair-R9" data-jump="vault">
               R9 · ink-render / vault <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><span class="status gap">Inaccessible</span></div>
               <p>Request read-only deployment evidence from the asset owner. </p></div></section><section id="exceptions"><h2>Risk & suppression</h2><div class="attention"><div class="between"><a href="#repair-R9" data-jump="island">
               R9 · ink-render / island <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><span class="status defer">Open · accepted-risk</span></div>
-              <p>Review the risk acceptance before 2026-01-17T10:00:00Z. The asset remains affected. Until 17 Jan 2026 · 10:00 UTC</p></div><div class="attention"><div class="between"><a href="#repair-M7" data-jump="warehouse">
+              <p>Review the risk acceptance before expiry. The asset remains affected. Until 17 Jan 2026 · 10:00 UTC</p></div><div class="attention"><div class="between"><a href="#repair-M7" data-jump="warehouse">
               M7 · bucket.mirror / warehouse <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><span class="status act">Open · suppressed</span></div>
               <p>Suppression leaves this repair actionable. Verify the new digest and fixed value or absence on this asset after rollout. Until 18 Jan 2026 · 10:00 UTC</p></div></section><section class="simulation" id="priority">
       <div class="between"><h2>Test the ranking</h2><button class="button js" data-reset>Reset</button></div>
       <p>Impact × the sum of confidence × relevance for each actionable deployment.
          Exposure counts as 1, use as 0.8 and presence as 0.6. Staging counts half as much as production.</p>
-      <p>These scenarios change only the preview. The evidence, export and repair queue stay unchanged.</p>
+      <p>Select one or more assumptions. Only one can apply per repair and deployment. The evidence, exports and repair queue stay unchanged.</p>
       <div class="chart"><div data-base="18" data-key="R9">
             <b>ink-render</b><span><i></i></span><output>18</output></div><div data-base="7.0" data-key="C5">
             <b>bay-codec</b><span><i></i></span><output>7</output></div><div data-base="3.5" data-key="A7">
@@ -716,15 +718,18 @@ section[data-view]{margin-top:24px}
             <b>manual-kit</b><span><i></i></span><output>0</output></div><div data-base="0" data-key="L10">
             <b>rope-lib</b><span><i></i></span><output>0</output></div></div><strong role="status"></strong>
       <h3>What evidence would change the order?</h3>
-      <div class="choices"><label><input type="checkbox" data-target="R9" data-delta="-9">
-               <span><b>R9 · canary</b> Verify a fixed rollout</span><strong>-9</strong></label><label><input type="checkbox" data-target="R9" data-delta="-9">
-               <span><b>R9 · east</b> Verify a fixed rollout</span><strong>-9</strong></label><label><input type="checkbox" data-target="R9" data-delta="9">
-               <span><b>R9 · island</b> Revisit risk acceptance and confirm exposure</span><strong>+9</strong></label><label><input type="checkbox" data-target="R9" data-delta="9">
-               <span><b>R9 · vault</b> Confirm the affected value and exposure</span><strong>+9</strong></label><label><input type="checkbox" data-target="C5" data-delta="2.0">
-               <span><b>C5 · edge</b> Confirm exposure</span><strong>+2</strong></label><label><input type="checkbox" data-target="C5" data-delta="1.0">
-               <span><b>C5 · west</b> Confirm exposure</span><strong>+1</strong></label><label><input type="checkbox" data-target="A7" data-delta="-3.5">
-               <span><b>A7 · warehouse</b> Verify a fixed rollout</span><strong>-3.5</strong></label><label><input type="checkbox" data-target="M7" data-delta="1.4">
-               <span><b>M7 · warehouse</b> Confirm exposure</span><strong>+1.4</strong></label></div></section></div></main>
+      <div class="choices"><label><input type="checkbox" data-target="R9" data-for="canary" data-delta="-9">
+               <span><b>R9 · canary</b> Verify a fixed rollout</span><strong>-9</strong></label><label><input type="checkbox" data-target="R9" data-for="east" data-delta="-9">
+               <span><b>R9 · east</b> Verify a fixed rollout</span><strong>-9</strong></label><label><input type="checkbox" data-target="R9" data-for="island" data-delta="9">
+               <span><b>R9 · island</b> Revisit risk acceptance and confirm fresh exposure</span><strong>+9</strong></label><label><input type="checkbox" data-target="R9" data-for="vault" data-delta="9">
+               <span><b>R9 · vault</b> Confirm the affected value and exposure</span><strong>+9</strong></label><label><input type="checkbox" data-target="C5" data-for="edge" data-delta="2.0">
+               <span><b>C5 · edge</b> Confirm exposure</span><strong>+2</strong></label><label><input type="checkbox" data-target="C5" data-for="edge" data-delta="-3.0">
+               <span><b>C5 · edge</b> Verify a fixed rollout</span><strong>-3</strong></label><label><input type="checkbox" data-target="C5" data-for="west" data-delta="1.0">
+               <span><b>C5 · west</b> Confirm exposure</span><strong>+1</strong></label><label><input type="checkbox" data-target="C5" data-for="west" data-delta="-4.0">
+               <span><b>C5 · west</b> Verify a fixed rollout</span><strong>-4</strong></label><label><input type="checkbox" data-target="A7" data-for="warehouse" data-delta="-3.5">
+               <span><b>A7 · warehouse</b> Verify a fixed rollout</span><strong>-3.5</strong></label><label><input type="checkbox" data-target="M7" data-for="warehouse" data-delta="1.4">
+               <span><b>M7 · warehouse</b> Confirm exposure</span><strong>+1.4</strong></label><label><input type="checkbox" data-target="M7" data-for="warehouse" data-delta="-2.1">
+               <span><b>M7 · warehouse</b> Verify a fixed rollout</span><strong>-2.1</strong></label></div></section></div></main>
     <div class="toast" role="status" hidden></div><script>(() => {
   "use strict";
   const one = (selector, root = document) => root.querySelector(selector);
@@ -869,7 +874,17 @@ section[data-view]{margin-top:24px}
       (first?.score ? first.key + " leads with " + first.score + " points" : "No actionable repairs");
     one("[data-reset]").disabled = !count;
   }
-  choices.forEach(choice => { choice.onchange = simulate; });
+  choices.forEach(choice => {
+    choice.onchange = () => {
+      if (choice.checked) {
+        for (const other of choices) {
+          if (other !== choice && other.dataset.target === choice.dataset.target &&
+              other.dataset.for === choice.dataset.for) other.checked = false;
+        }
+      }
+      simulate();
+    };
+  });
   one("[data-reset]").onclick = () => {
     choices.forEach(choice => { choice.checked = false; });
     simulate();

@@ -59,9 +59,9 @@ bucket.mirror access becomes limited. Other projected settings stay unchanged. V
 
 - [ ] C5 / edge · stale · Refresh the deployment digest and target value within the evidence window.
 - [ ] R9 / canary · missing observation · Collect the installed value or explicit absence on this deployment.
-- [ ] R9 / island · open · Review the risk acceptance before 2026-01-17T10:00:00Z. The asset remains affected.
+- [ ] R9 / island · open · Review the risk acceptance before expiry. The asset remains affected. accepted-risk until 2026-01-17T10:00:00Z
 - [ ] R9 / vault · inaccessible · Request read-only deployment evidence from the asset owner.
-- [ ] M7 / warehouse · open · Suppression leaves this repair actionable. Verify the new digest and fixed value or absence on this asset after rollout.
+- [ ] M7 / warehouse · open · Suppression leaves this repair actionable. Verify the new digest and fixed value or absence on this asset after rollout. suppressed until 2026-01-18T10:00:00Z
 - [ ] D8 / east · missing observation · Collect the installed value or explicit absence on this deployment.
 
 Reassess with fresh per-asset observations. Checking a box cannot close a finding.

@@ -470,9 +470,21 @@
           "rank": 1
         },
         {
+          "asset": "south",
+          "evidence": "Verify a fixed rollout",
+          "score": 9.0,
+          "rank": 1
+        },
+        {
           "asset": "west",
           "evidence": "Confirm exposure",
           "score": 14.0,
+          "rank": 1
+        },
+        {
+          "asset": "west",
+          "evidence": "Verify a fixed rollout",
+          "score": 9.0,
           "rank": 1
         }
       ],
@@ -635,7 +647,7 @@
         },
         {
           "asset": "island",
-          "evidence": "Revisit risk acceptance and confirm exposure",
+          "evidence": "Revisit risk acceptance and confirm fresh exposure",
           "score": 18,
           "rank": 1
         },
@@ -774,6 +786,12 @@
           "evidence": "Confirm exposure",
           "score": 3.5,
           "rank": 4
+        },
+        {
+          "asset": "warehouse",
+          "evidence": "Verify a fixed rollout",
+          "score": 0.0,
+          "rank": null
         }
       ],
       "change": {
