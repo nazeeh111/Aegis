@@ -1,0 +1,66 @@
+name: Verify and attach release assets
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'nazeeh111/Aegis' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      TAG: v0.1.0
+      REVISION: 3847b4313afadea70f03704f804c830040c866d9
+      SHA256: 391780228f05a724947fc78ea1cd642c07ca8d35821d8bbc65294d37eeaf5c8e
+    steps:
+      - name: Rebuild the exact public tag without credentials
+        run: |
+          git clone --branch "$TAG" --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" source
+          cd source
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          python3 -m unittest discover -v
+          python3 package.py
+          sha256sum --check SHA256SUMS
+          cd build
+          printf '%s  aegis.pyz\n' "$SHA256" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Attach only missing files to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd source/build
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$REVISION"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > existing
+          for file in aegis.pyz SHA256SUMS; do
+            if grep -Fxq "$file" existing; then
+              gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$file" -D previous
+              cmp "previous/$file" "$file"
+            else
+              gh release upload "$TAG" "$file" -R "$GITHUB_REPOSITORY"
+            fi
+          done
+      - name: Fetch both public assets and verify their bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p aegis.pyz -p SHA256SUMS -D downloaded
+          cmp source/build/SHA256SUMS downloaded/SHA256SUMS
+          cmp source/build/aegis.pyz downloaded/aegis.pyz
+      - name: Exercise the verified download without credentials
+        run: |
+          cd downloaded
+          sha256sum --check SHA256SUMS
+          python3 -I aegis.pyz --version
+          python3 -I aegis.pyz --demo harbor --out harbor
+          python3 -I aegis.pyz --demo relay --out relay
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for demo, expected in [('harbor', 'C5'), ('relay', 'R9')]:
+              result = json.loads(Path(demo, 'evidence.json').read_text())
+              assert result['first'] == expected
+              assert len(list(Path(demo).glob('*.patch'))) == 4
+          PY
