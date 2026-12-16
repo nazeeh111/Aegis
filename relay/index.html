@@ -1,162 +1,312 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-FKiWWAPWWOhnjNThlDHNRliYbzIkkeA6luZpx0Fbqgg='; base-uri 'none'; form-action 'none'">
     <title>Aegis · example/harbor</title><style>:root {
-  --ink:#1d2b31; --muted:#556770; --accent:#076761; --line:#dbe2e4;
-  --light:#f4f7f8; --action:#a43c1a;
+  --ink:#172932; --quiet:#54636c; --line:#dfe6e9; --wash:#f6f8f9;
+  --sea:#016a60; --tint:#def2ed; --rust:#953913; --ochre:#7c560c; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   color:var(--ink); font-variant-numeric:tabular-nums;
 }
 *{box-sizing:border-box}
-body,h1,h2,h3,p,ul,ol{margin:0}
-header,main{max-width:1480px;margin:auto;padding:0 4%}
-header{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line);min-height:72px}
-header b{font-size:24px;letter-spacing:-1px;border-left:5px double var(--accent);padding-left:12px}
-time{margin-left:auto}
-time,header span,.meta,code,pre,small,nav strong{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
-main{display:grid;grid-template-columns:272px minmax(0,1fr);gap:5%;padding-block:36px 64px}
-aside{font-size:14px}
-h1{font-size:21px;letter-spacing:-.5px;margin-bottom:16px}
-h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.2;margin:4px 0 8px;overflow-wrap:anywhere}
-h3{font-size:17px;letter-spacing:-.3px}
-aside h3{margin:24px 0 8px}
-a{color:var(--accent);text-underline-offset:3px}
-nav a{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;padding:12px;
-  text-decoration:none;border-radius:8px;color:var(--ink);margin:4px 0}
-nav a:hover,summary:hover,select:hover{background:var(--light)}
-nav a[aria-current=true]{background:#e4f2f0;color:#005750}
-nav b{overflow-wrap:anywhere;font-size:15px}
-nav i{height:4px;display:block;background:var(--accent);margin-top:8px;border-radius:2px}
-nav small,nav span,time,.meta,.hint,aside p,aside ul{color:var(--muted)}
-small{display:block}
-aside p,aside ul{margin-bottom:16px}
-aside ul,article ul,ol{padding-left:20px}
-li{margin-bottom:8px;overflow-wrap:anywhere}
-p{margin:8px 0;overflow-wrap:anywhere}
-.action{font-size:18px;color:var(--accent);font-weight:550}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);
-  margin:24px 0 32px;padding:16px 0;gap:12px;color:var(--muted);font-size:14px}
-.steps strong{display:block;color:var(--ink);overflow-wrap:anywhere;font-size:16px}
-.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-label,.hint{font-size:13px}
-select{margin-left:8px;padding:6px;background:white;color:inherit;border:1px solid #acbabe;border-radius:6px;font:inherit}
-.table{overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--light);color:var(--muted);font-size:13px}
-td:last-child,th:last-child{text-align:right}
-td:first-child{min-width:100px}
-.act .state,.minus{color:var(--action)}
-.gap .state{color:#805c09}
-.settled .state,.plus{color:var(--accent)}
-summary{cursor:pointer;font-weight:600;border-radius:4px}
-.trace{width:min(360px,70vw);padding:12px;background:var(--light);margin-top:8px;font-size:13px}
-.trace ol,.fold ol,.fold ul{margin-top:12px}
-.hint{margin:12px 0 24px}
-.fold{border-top:1px solid var(--line);padding:16px 0}
-.fold summary{font-size:16px}
-aside .fold{margin-top:20px;border-bottom:1px solid var(--line)}
-aside .fold summary{font-size:14px}
-code{overflow-wrap:anywhere}
-pre{overflow:auto;padding:16px;background:var(--light);border-radius:8px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:1050px){main{gap:3%;grid-template-columns:224px minmax(0,1fr)}}
+body,h1,h2,h3,p,ul,ol,pre{margin:0}
+body{max-width:1680px;margin:auto}
+a{color:var(--sea);text-underline-offset:3px}
+a,button,input,select,summary{font:inherit}
+a,button,select,summary{cursor:pointer}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+button{background:none;border:0;color:inherit;padding:0}
+svg{vertical-align:middle;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+code,kbd,pre{font:13px/1.55 var(--mono)}
+code,h2,p,b,strong,li,summary,.claim,.attention,.command,.repo{overflow-wrap:anywhere}
+p{margin:12px 0}
+small,.cutoff{font-size:13px;color:var(--quiet);font-weight:400}
+[hidden],html:not(.enhanced) .js{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid #0c877b;outline-offset:3px}
+h2:focus{outline:none}
+.between,header,.brand,.repo,.switch,.button,.exports summary,.tools a,.queue summary,.modes,.modes button,.meta,.lead,.pipeline,.pipeline>div,.asset summary b,.search,.choices label,.claim summary{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between;flex-wrap:wrap}
+header{min-height:72px;gap:24px;padding:12px 32px;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:725;letter-spacing:-1px;gap:8px}
+.brand svg{width:29px;height:33px;stroke:none;color:var(--sea)}
+.repo{border-left:1px solid var(--line);padding-left:24px;margin-right:auto;font-weight:550}
+.repo svg,.repo code{color:var(--quiet)}
+.switch{gap:2px;background:#edf1f3;padding:4px;border-radius:9px;font-size:14px}
+.switch span{padding:0 8px;color:var(--quiet);font-size:12px}
+.switch a{border-radius:6px;padding:4px 12px;text-decoration:none;color:var(--quiet)}
+.switch a[aria-current=true]{background:white;color:var(--ink);font-weight:600;box-shadow:0 1px 3px #16243123}
+.exports{position:relative}
+.exports summary,.button{background:var(--sea);color:#fff;font-weight:600;border-radius:8px;padding:8px 14px;font-size:14px;text-decoration:none}
+.exports summary:hover,.button:hover{background:#084f49}
+button:disabled{opacity:.55;cursor:default}
+.exports div{position:absolute;right:0;top:calc(100% + 8px);z-index:3;background:white;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:232px;box-shadow:0 6px 30px #06273918}
+.exports a{display:block;padding:10px;border-radius:6px;color:var(--ink);text-decoration:none}
+main{display:grid;grid-template-columns:clamp(260px,23vw,330px) minmax(0,1fr);min-height:calc(100vh - 72px)}
+aside{background:var(--wash);border-right:1px solid var(--line);padding:24px 20px 36px}
+.queue summary{justify-content:space-between;padding:0 8px}
+h1{font-size:19px;letter-spacing:-.4px}
+.queue summary svg{width:16px}
+.queue[open] summary svg,.asset[open] summary svg:first-child,.claim[open] svg{transform:rotate(90deg)}
+.search{border:1px solid #d4dde1;border-radius:8px;padding:8px 10px;background:white;color:var(--quiet);margin:16px 0}
+.search input{font-size:14px;min-width:0;flex:1;border:0;outline:none;color:var(--ink);background:none}
+.search:focus-within{outline:2px solid var(--sea)}
+kbd{padding:0 6px;border:1px solid var(--line);border-radius:4px}
+nav a{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;padding:12px;border-radius:9px;color:var(--ink);text-decoration:none;margin-bottom:4px;align-items:baseline}
+nav a[aria-current=true],.tools a[aria-current=true]{background:var(--tint);color:#065950}
+nav span,nav strong,.tools strong{font:600 13px var(--mono)}
+nav span{color:var(--quiet)}
+nav small{display:block;margin:2px 0 4px}
+nav i{display:block;height:3px;background:var(--sea);border-radius:2px}
+nav a:hover,.tools a:hover,.exports a:hover{background:#e6eeef}
+.tools{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.tools a{padding:10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:550}
+.tools strong{margin-left:auto}
+.tools svg,.search svg{color:var(--quiet)}
+.cutoff{border-top:1px solid var(--line);margin-top:16px;padding:16px 8px 0;line-height:1.8}
+.content{padding:32px clamp(24px,3.4vw,64px) 64px;min-width:0}
+.meta{font-size:14px;color:var(--quiet);gap:12px}
+.meta span{color:var(--sea);font-weight:650}
+.meta i{background:#a4b5bb;width:4px;height:4px;border-radius:50%}
+h2{font-weight:680;font-size:clamp(28px,2.7vw,42px);line-height:1.17;letter-spacing:-1.2px;margin:8px 0 12px}
+h3{font-size:19px;letter-spacing:-.4px}
+h3 small{margin-left:6px}
+.lead{font-size:17px;margin:8px 0 4px}
+.target,.legend{font-size:13px;color:var(--quiet);margin:0}
+.pipeline{background:#122e37;color:#bbced2;border-radius:12px;margin:24px 0 16px;padding:22px 24px;display:grid;grid-template-columns:1fr 1fr .9fr 1.65fr;gap:16px;font-size:13px}
+.pipeline>div{min-width:0}
+.pipeline>div>div{min-width:0}
+.pipeline svg{color:#83e4bd;width:20px;height:20px}
+.pipeline strong{display:block;color:#fff;font:550 14px/1.6 var(--mono)}
+.pipeline .distribution{display:block;border-left:1px solid #39515b;padding-left:24px;color:#fff}
+.distribution>span:first-child{color:#bbced2}
+.segments{display:flex;gap:3px;border-radius:3px;overflow:hidden;margin:7px 0}
+.segments span{height:7px}
+.segments .clear{background:#79dcbe}
+.segments .act{background:#ff9973}
+.segments .gap{background:#ebce77}
+.segments .defer{background:#b6b8fe}
+.modes{border-bottom:1px solid var(--line);gap:24px}
+.modes button{color:var(--quiet);font-weight:560;padding:12px 0;border-bottom:2px solid transparent;font-size:14px}
+.modes button[aria-pressed=true],.modes button:hover{color:var(--sea);border-color:var(--sea)}
+.modes button:last-child{margin-left:auto}
+.controls{margin:20px 0 12px}
+select{background:white;border:1px solid #cfdadd;padding:6px 10px;border-radius:7px;color:var(--ink);font-size:14px}
+.ledger{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.grid{display:grid;align-items:center;grid-template-columns:1.45fr 1.6fr 1.15fr repeat(4,.8fr) .62fr;gap:6px;text-align:center;font-size:14px;padding:9px 14px}
+.grid>:nth-child(-n+3){text-align:left}
+.grid>:last-child{text-align:right}
+.labels{background:var(--wash);color:var(--quiet);font-size:12px;font-weight:550}
+.asset{border-top:1px solid var(--line)}
+.asset summary:hover,.asset[open] summary,.claim summary:hover,.choices label:hover{background:#f2f8f7}
+.asset summary:focus-visible{outline-offset:-3px}
+.asset summary b{gap:6px;font-weight:600;min-width:0}
+.asset summary b svg,.claim svg{width:14px;color:var(--quiet)}
+.status{font-size:13px;font-weight:550;display:inline-block;width:fit-content;padding:3px 8px;border-radius:6px}
+.status.act{background:#ffede6;color:var(--rust)}
+.status.clear{background:#e6f6ef;color:#165945}
+.status.gap{background:#fcf2d8;color:var(--ochre)}
+.status.defer{background:#eeedfd;color:#484795}
+.rev small{display:block;font:12px var(--mono)}
+.fact{font-weight:500;font-size:18px;color:var(--quiet)}
+.fact svg{width:19px;stroke-width:2.1;color:var(--sea)}
+.fact i{display:none}
+.legend{margin:12px 0}
+.trace{border-top:1px solid var(--line);padding:16px 24px;font-size:14px}
+.trace ol{padding-left:20px}
+.trace li{padding:4px 0 12px}
+.trace li::marker{color:var(--sea)}
+.trace code,.claim code{font-size:12px}
+.copy{padding:4px;color:var(--sea)}
+.copy svg{width:16px;height:16px}
+.toast{background:var(--ink);color:white;padding:12px 20px;border-radius:10px;position:fixed;bottom:24px;left:50%;transform:translateX(-50%)}
+pre{background:var(--wash);padding:16px;overflow:auto;border-radius:10px;margin-bottom:20px}
+.plus{color:var(--sea)}
+.minus{color:var(--rust)}
+.command{padding:12px;background:var(--wash)}
+section[data-view]{margin-top:24px}
+.claim,.attention{border-top:1px solid var(--line);padding:16px 0}
+.claim summary{flex-wrap:wrap}
+.attention a{text-decoration:none;font-weight:600}
+.attention p{margin:8px 0 0}
+.chart{background:var(--wash);padding:16px 24px;border-radius:10px;margin:20px 0 12px}
+.chart>div{display:grid;grid-template-columns:minmax(120px,25%) 1fr 48px;gap:16px;align-items:center;padding:6px 0;font-size:14px}
+.chart output{text-align:right;font:600 14px var(--mono)}
+.chart i{display:block;background:#759198;height:10px;border-radius:3px}
+.chart div:first-child i{background:var(--sea)}
+.simulation h3{margin:24px 0 12px}
+.simulation [role=status]{color:var(--sea)}
+.choices label{cursor:pointer;gap:14px;padding:12px 8px;border-top:1px solid var(--line)}
+.choices input{width:17px;height:17px;flex-shrink:0;accent-color:var(--sea)}
+.choices b{display:block}
+.choices strong{margin-left:auto;font:600 14px var(--mono);color:var(--sea)}
+@media(max-width:1100px){
+  .content{padding:24px 20px 56px}
+  aside{padding-inline:12px}
+  .pipeline{padding:16px;gap:12px}
+  .pipeline .distribution{padding-left:12px}
+  .pipeline svg{display:none}
+  .grid{padding-inline:8px;gap:4px}
+  .modes{gap:14px}
+  header{gap:16px;padding-inline:20px}
+}
 @media(max-width:850px){
-  header{flex-wrap:wrap;gap:8px 16px;padding-block:12px}
-  time{margin:0}
-  main{display:flex;flex-direction:column;gap:24px;padding-block:20px}
-  aside{display:contents}
-  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  nav a{margin:0;padding:8px;gap:4px}
-  nav b{font-size:14px}
-  nav strong{font-size:12px}
-  h1,aside h3,aside ul,aside p,aside .fold{margin:0}
-  aside>*:not(nav,h1){order:2}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  article{scroll-margin-top:12px}
+  header{flex-wrap:wrap;gap:12px;min-height:60px}
+  .brand{font-size:20px}
+  .brand svg{height:28px}
+  .repo{padding-left:12px;font-size:14px}
+  .repo code{display:none}
+  .switch{order:4;width:100%;justify-content:center}
+  .switch a{flex:1;text-align:center}
+  main{display:block}
+  aside{border-right:none;border-bottom:1px solid var(--line);padding:12px 16px}
+  .queue summary{padding:0 4px}
+  h1{font-size:17px}
+  .tools{display:flex;flex-wrap:wrap;gap:0 12px;border:none;padding:0;margin-top:6px}
+  .tools a{font-size:13px;padding:6px 4px;gap:5px}
+  .tools svg{width:15px}
+  .cutoff{margin:0;padding:4px;font-size:12px;border:0}
+  .cutoff br{display:none}
+  .cutoff br:after{content:" "}
+  .cutoff{display:flex;flex-wrap:wrap;gap:0 10px}
+  .content{padding:20px 16px 48px}
+}
+@media(max-width:680px){
+  .pipeline{grid-template-columns:1fr 1fr 1fr;gap:12px 8px;margin:16px 0 12px}
+  .pipeline strong{font-size:12px}
+  .pipeline .distribution{grid-column:1/-1;border:0;padding:0}
+  .distribution>span:first-child{display:none}
+  .labels{display:none}
+  .asset:first-of-type{border:none}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));text-align:left;padding:14px;gap:8px}
+  .grid b{grid-column:span 2;font-size:16px}
+  .grid .status{grid-column:span 2;justify-self:end}
+  .grid .rev{grid-column:span 3}
+  .rev small{display:inline;margin-left:8px}
+  .grid strong{grid-column:4;grid-row:2}
+  .grid strong:after{content:" pts";font-weight:400}
+  .fact{font-size:16px}
+  .fact i{display:block;font-size:12px;font-style:normal;color:var(--quiet)}
+  .trace{padding:14px}
+  .modes{gap:0 16px;flex-wrap:wrap}
+  .modes button{padding:8px 0;font-size:13px}
+  .modes button:last-child{display:none}
+  .meta{font-size:13px;gap:8px}
+  .lead{font-size:15px}
+  h3{font-size:17px}
+  h3 small{display:none}
+  .controls{gap:8px}
+  .controls select{font-size:13px}
+  header{padding:12px 16px}
+  .repo svg{display:none}
+  .exports summary{padding:6px 10px;font-size:13px}
+  .chart{padding:12px}
+  .chart>div{gap:6px}
+}
+@media print{
+  header,.js,aside,.exports,.tools,.modes{display:none!important}
+  main{display:block}
+  .content{padding:0}
+  .pipeline{background:#fff;color:black}
+  .pipeline *{color:black!important}
+  .asset{break-inside:avoid}
 }
 </style>
-    <header><b>Aegis</b><span>example/harbor &nbsp; / &nbsp; 75df3912eb</span>
-    <time>2026-01-16T08:00:00Z · 48h window</time></header>
-    <main><aside><h1>Repair order</h1><nav><a href="#repair-R9"><span>1</span><div>
-      <b>ink-render</b><small>R9 · 2 to act on</small>
-      <i style="width:100.0%"></i></div><strong>18</strong></a><a href="#repair-C5"><span>2</span><div>
-      <b>bay-codec</b><small>C5 · 2 to act on</small>
-      <i style="width:38.9%"></i></div><strong>7</strong></a><a href="#repair-A7"><span>3</span><div>
-      <b>bucket.archive</b><small>A7 · 1 to act on</small>
-      <i style="width:19.4%"></i></div><strong>3.5</strong></a><a href="#repair-M7"><span>4</span><div>
-      <b>bucket.mirror</b><small>M7 · 1 to act on</small>
-      <i style="width:11.7%"></i></div><strong>2.1</strong></a><a href="#repair-D8"><span>–</span><div>
-      <b>manual-kit</b><small>D8 · 0 to act on</small>
-      <i style="width:0.0%"></i></div><strong>0</strong></a><a href="#repair-L10"><span>–</span><div>
-      <b>rope-lib</b><small>L10 · 0 to act on</small>
-      <i style="width:0.0%"></i></div><strong>0</strong></a></nav>
-    <details class="fold"><summary>How scores work</summary>
-    <p>Impact × sum of confidence × relevance across actionable deployments.
-    Exposed 1, used 0.8, present 0.6. Production 1, staging 0.5.</p>
-    <p>Accepted risk defers action. Suppression leaves priority intact. Gaps contribute zero.</p></details>
-    <h3>Visibility gaps · 1</h3><ul><li>vault · R9 (inaccessible)</li></ul>
-    <h3>Maintainer decisions</h3><p>Approve compatibility and configuration changes. Choose rollout order.
-    Refresh missing records and review exceptions before expiry.</p>
-    <a href="./evidence.json" download>Save evidence JSON</a></aside>
-    <section><article id="repair-R9">
-      <div class="meta">R9 &nbsp; / &nbsp; Impact 9 of 10 &nbsp; / &nbsp; 18 points</div>
-      <h2>ink-render</h2><p class="action">Review source fix · canary, east</p>
-      <p><code>node_modules/ink-render</code> &nbsp; 2.0.0 → 2.0.1</p>
-      <div class="steps"><div>Proposal<strong>change-12</strong></div>
-        <div>Merge<strong>Unverified</strong></div>
-        <div>At head<strong>2.0.0</strong></div>
-        <div>Needs action<strong>2 of 4</strong></div></div>
-      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for R9">
-        <option value="">All assets</option><option value="act">Needs action</option>
-        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
-        <option value="defer">Deferred</option></select></label></div>
-      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
-        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="act"><td><details><summary>canary</summary>
-    <div class="trace">production · Relevance 1 · Confidence 1
-    <ol><li><b>2026-01-11T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 2.0.0 · Observed 2.0.0
-          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T10:00:00Z</b> · missing observation
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 2.0.0 · Observed —
-          · Present — · Used — · Exposed —</li><li><b>2026-01-15T20:00:00Z</b> · affected
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 2.0.0 · Observed 2.0.0
-          · Present Yes · Used Yes · Exposed Yes</li></ol></div></details></td>
-    <td class="state">open</td><td><code>75df3912</code></td>
-    <td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>9</td></tr><tr class="act"><td><details><summary>east</summary>
-    <div class="trace">production · Relevance 1 · Confidence 1
-    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 2.0.0 · Observed 2.0.0
-          · Present Yes · Used Yes · Exposed Yes</li><li><b>2026-01-15T18:00:00Z</b> · affected
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 2.0.0 · Observed 2.0.0
-          · Present Yes · Used Yes · Exposed Yes</li></ol></div></details></td>
-    <td class="state">open</td><td><code>75df3912</code></td>
-    <td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>9</td></tr><tr class="defer"><td><details><summary>island</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0.8
-    <ol><li><b>2026-01-14T10:00:00Z</b> · affected
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 2.0.0 · Observed 2.0.0
-          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
-    <td class="state">open · accepted-risk until 2026-01-17T10:00:00Z</td><td><code>75df3912</code></td>
-    <td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="gap"><td><details><summary>vault</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0
-    No observation available.</div></details></td>
-    <td class="state">inaccessible</td><td><code>—</code></td>
-    <td>—</td><td>—</td><td>—</td><td>—</td><td>0</td></tr></tbody></table></div>
-      <p class="empty" hidden>No assets in this view.</p>
-      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
-      <details class="fold"><summary>Review patch and checks</summary>
-      <p>node_modules/ink-render version becomes 2.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code></p>
+    <header><div class="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M16 1 31 7v10c0 8-9 15-15 18C10 32 1 25 1 17V7Z"/>
+    <path fill="#fff" d="M16 6 26 24h-5l-5-10-5 10H6z"/><circle fill="#83e4bd" cx="16" cy="24" r="2.5"/></svg>Aegis</div>
+    <div class="repo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0 0c0-6 12-1 12-9m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z"/></svg>example/harbor <code>75df3912</code></div>
+    <div class="switch"><span>Demo</span>
+        <a href="../index.html" aria-current="false">Harbor</a>
+        <a href="./index.html" aria-current="true">Relay</a></div><details class="exports"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Export</summary>
+       <div><a href="./plan.md" download>Repair plan · Markdown</a>
+       <a href="./evidence.json" download>Evidence · JSON</a></div></details></header>
+    <main><aside><details class="queue" open><summary><h1>Repair queue</h1><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></summary>
+    <label class="search js"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" placeholder="Find repair or asset" aria-label="Search repairs and assets"><kbd>/</kbd></label>
+    <nav><a href="#repair-R9" data-find="R9 node_modules/ink-render canary east island vault">
+        <span>1</span><div><b>ink-render</b><small>R9 · 2 to fix</small>
+        <i style="width:100.00%"></i></div><strong>18</strong></a><a href="#repair-C5" data-find="C5 node_modules/bay-codec east edge lab north south west">
+        <span>2</span><div><b>bay-codec</b><small>C5 · 2 to fix</small>
+        <i style="width:38.89%"></i></div><strong>7</strong></a><a href="#repair-A7" data-find="A7 bucket.archive warehouse">
+        <span>3</span><div><b>bucket.archive</b><small>A7 · 1 to fix</small>
+        <i style="width:19.44%"></i></div><strong>3.5</strong></a><a href="#repair-M7" data-find="M7 bucket.mirror warehouse">
+        <span>4</span><div><b>bucket.mirror</b><small>M7 · 1 to fix</small>
+        <i style="width:11.67%"></i></div><strong>2.1</strong></a><a href="#repair-D8" data-find="D8 node_modules/manual-kit east lab">
+        <span>–</span><div><b>manual-kit</b><small>D8 · No action</small>
+        <i style="width:0.00%"></i></div><strong>0</strong></a><a href="#repair-L10" data-find="L10 node_modules/rope-lib east">
+        <span>–</span><div><b>rope-lib</b><small>L10 · No action</small>
+        <i style="width:0.00%"></i></div><strong>0</strong></a></nav><p class="nohits" hidden>No matching repairs</p></details>
+    <div class="tools"><a href="#changes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg> Snapshot changes <strong>7</strong></a><a href="#gaps"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 17H2ZM12 9v4m0 3v.1"/></svg>Visibility gaps <strong>1</strong></a><a href="#exceptions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-9-5v5l4 2"/></svg>Risk & suppression <strong>2</strong></a><a href="#priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</a></div>
+    <div class="cutoff">Evidence cutoff<br>16 Jan 2026 · 08:00 UTC<br>48 h freshness window</div></aside>
+    <div class="content"><article id="repair-R9" data-repair="R9">
+      <div class="meta"><span>Priority 1</span> R9 <i></i> Impact 9/10 <i></i> 18 points</div>
+      <h2>Upgrade ink-render to 2.0.1</h2><p class="lead">Needs action · canary, east</p>
+      <p class="target"><code>node_modules/ink-render</code> &nbsp; 2.0.0 → 2.0.1</p>
+      <div class="pipeline">
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg><div>Proposal<strong>change-12</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0 0c0-6 12-1 12-9m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z"/></svg><div>Merge<strong title="No recorded merge">Unverified</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><div>At head<strong>2.0.0</strong></div></div>
+       <div class="distribution"><span>Deployments</span><div class="segments"><span class="act" style="flex:2"></span><span class="gap" style="flex:1"></span><span class="defer" style="flex:1"></span></div>
+       <span>2 to fix · 1 unknown · 1 deferred</span></div></div>
+      <div class="modes js"><button data-mode="deployments">Deployments</button><button data-mode="patch">Patch & checks</button><button data-mode="scanners">Scanners (5)</button><button data-mode="priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</button></div>
+      <div data-view="deployments">
+      <div class="between controls"><h3>Deployment evidence <small>4</small></h3>
+      <select class="js" aria-label="Filter assets for R9"><option value="">All deployments</option><option value="act">Needs action</option><option value="gap">Visibility gaps</option><option value="clear">Verified clear</option><option value="defer">Deferred</option></select></div>
+      <div class="ledger"><div class="grid labels"><span>Deployment</span><span>Status</span>
+      <span>Revision</span><span>Match</span><span>Present</span><span>Used</span><span>Exposed</span><span>Points</span></div>
+      <details class="asset" data-kind="act" data-asset="canary">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>canary</b><span class="status act">Open</span>
+    <span class="rev"><code>75df3912</code>
+    <small>2.0.0</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Exposed · Yes"><i>Exposed</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><strong>9</strong></summary><div class="trace"><strong>Verify the new digest and fixed value or absence on this asset after rollout.</strong>
+       <p>Production · Relevance 1 · Confidence 1</p>
+       <ol><li><b>15 Jan 2026 · 20:00 UTC</b> · affected
+          <div>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed Yes</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>15 Jan 2026 · 10:00 UTC</b> · missing observation
+          <div>Resolved 2.0.0 · Observed —
+          · Present Unknown · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>11 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="act" data-asset="east">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>east</b><span class="status act">Open</span>
+    <span class="rev"><code>75df3912</code>
+    <small>2.0.0</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Exposed · Yes"><i>Exposed</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><strong>9</strong></summary><div class="trace"><strong>Verify the new digest and fixed value or absence on this asset after rollout.</strong>
+       <p>Production · Relevance 1 · Confidence 1</p>
+       <ol><li><b>15 Jan 2026 · 18:00 UTC</b> · affected
+          <div>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed Yes</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>15 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed Yes</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="gap" data-asset="vault">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>vault</b><span class="status gap">Inaccessible</span>
+    <span class="rev"><code>—</code>
+    <small>Unknown</small></span>
+    <span class="fact fNone" title="Match · Unknown"><i>Match</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Present · Unknown"><i>Present</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Used · Unknown"><i>Used</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Exposed · Unknown"><i>Exposed</i><span class="sr">Unknown</span>–</span><strong>0</strong></summary><div class="trace"><strong>Request read-only deployment evidence from the asset owner.</strong>
+       <p>Production · Relevance 1 · Confidence 0</p>
+       <ol></ol></div></details><details class="asset" data-kind="defer" data-asset="island">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>island</b><span class="status defer">Open · accepted-risk</span>
+    <span class="rev"><code>75df3912</code>
+    <small>2.0.0</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Exposed · No"><i>Exposed</i><span class="sr">No</span>×</span><strong>0</strong></summary><div class="trace"><strong>Review the risk acceptance before 2026-01-17T10:00:00Z. The asset remains affected.</strong><p>accepted-risk until 17 Jan 2026 · 10:00 UTC</p>
+       <p>Production · Relevance 1 · Confidence 0.8</p>
+       <ol><li><b>14 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 2.0.0 · Observed 2.0.0
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
+      <p class="empty" hidden>No deployments in this view.</p>
+      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
+      <a class="button" href="./R9.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
+      <p>Check compatibility and configuration intent before approving this change.</p><p>node_modules/ink-render version becomes 2.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
       <pre><span class="minus">--- a/package-lock.json</span>
 <span class="plus">+++ b/package-lock.json</span>
 <span class="">@@ -6,7 +6,7 @@</span>
@@ -167,122 +317,138 @@ pre{overflow:auto;padding:16px;background:var(--light);border-radius:8px}
 <span class="plus">+      &quot;version&quot;: &quot;2.0.1&quot;</span>
 <span class="">     },</span>
 <span class="">     &quot;node_modules/manual-kit&quot;: {</span>
-<span class="">       &quot;version&quot;: &quot;3.1.0&quot;</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
-      <p>In-memory source check passed · <a href="./R9.patch" download>Save patch</a></p>
-      <code>python3 -m aegis BUNDLE --check R9 TREE</code></details>
-      <details class="fold" open><summary>What could change the ranking?</summary>
-        <ul><li>Verify a fixed rollout on <b>canary</b> → 9 points,
-                      rank 1</li><li>Verify a fixed rollout on <b>east</b> → 9 points,
-                      rank 1</li><li>Revisit risk acceptance and confirm exposure on <b>island</b> → 27 points,
-                      rank 1</li><li>Confirm the affected value and exposure on <b>vault</b> → 27 points,
-                      rank 1</li></ul>
-        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
-      <details class="fold"><summary>Scanner evidence · 5 matched source</summary>
-      <ol><li><b>s03 · tide · east</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/ink-render · 2.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s04 · shoal · east</b> · closed · 2026-01-15T09:00:00Z
-        <br>matched source · node_modules/ink-render · 2.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s11 · tide · vault</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/ink-render · 2.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s15 · tide · island</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/ink-render · 2.0.0
-        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li><li><b>s16 · tide · canary</b> · closed · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/ink-render · 2.0.0
-        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li></ol></details>
-    </article><article id="repair-C5">
-      <div class="meta">C5 &nbsp; / &nbsp; Impact 5 of 10 &nbsp; / &nbsp; 7 points</div>
-      <h2>bay-codec</h2><p class="action">Roll out fixed source · edge, west</p>
-      <p><code>node_modules/bay-codec</code> &nbsp; 1.0.0 → 1.0.1</p>
-      <div class="steps"><div>Proposal<strong>change-11</strong></div>
-        <div>Merge<strong>75df3912eb</strong></div>
-        <div>At head<strong>1.0.1</strong></div>
-        <div>Needs action<strong>2 of 6</strong></div></div>
-      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for C5">
-        <option value="">All assets</option><option value="act">Needs action</option>
-        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
-        <option value="defer">Deferred</option></select></label></div>
-      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
-        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="settled"><td><details><summary>east</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0
-    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed 1.0.0
-          · Present Yes · Used Yes · Exposed Yes</li><li><b>2026-01-15T18:00:00Z</b> · fixed
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 1.0.1 · Observed 1.0.1
-          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
-    <td class="state">closed</td><td><code>75df3912</code></td>
-    <td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="act"><td><details><summary>edge</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0.6
-    <ol><li><b>2026-01-07T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed 1.0.0
-          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-09T10:00:00Z</b> · fixed
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 1.0.1 · Observed 1.0.1
-          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T21:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed 1.0.0
-          · Present Yes · Used — · Exposed —</li></ol></div></details></td>
-    <td class="state">reopened</td><td><code>8dc6150b</code></td>
-    <td>Yes</td><td>Yes</td><td>—</td><td>—</td><td>3</td></tr><tr class="settled"><td><details><summary>lab</summary>
-    <div class="trace">staging · Relevance 0.5 · Confidence 0
-    <ol><li><b>2026-01-14T10:00:00Z</b> · absent
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed —
-          · Present No · Used — · Exposed —</li></ol></div></details></td>
-    <td class="state">unaffected</td><td><code>8dc6150b</code></td>
-    <td>Yes</td><td>No</td><td>—</td><td>—</td><td>0</td></tr><tr class="settled"><td><details><summary>north</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0
-    <ol><li><b>2026-01-11T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed 1.0.0
-          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-14T10:00:00Z</b> · fixed
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 1.0.1 · Observed 1.0.1
-          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
-    <td class="state">closed</td><td><code>75df3912</code></td>
-    <td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="settled"><td><details><summary>south</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0
-    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed 1.0.0
-          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T19:00:00Z</b> · fixed
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 1.0.1 · Observed 1.0.1
-          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
-    <td class="state">closed</td><td><code>75df3912</code></td>
-    <td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>0</td></tr><tr class="act"><td><details><summary>west</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0.8
-    <ol><li><b>2026-01-10T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed 1.0.0
-          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-13T10:00:00Z</b> · fixed
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 1.0.1 · Observed 1.0.1
-          · Present Yes · Used Yes · Exposed No</li><li><b>2026-01-15T10:00:00Z</b> · affected
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 1.0.0 · Observed 1.0.0
-          · Present Yes · Used Yes · Exposed No</li></ol></div></details></td>
-    <td class="state">reopened</td><td><code>8dc6150b</code></td>
-    <td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>4</td></tr></tbody></table></div>
-      <p class="empty" hidden>No assets in this view.</p>
-      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
-      <details class="fold"><summary>Review patch and checks</summary>
-      <p>node_modules/bay-codec version becomes 1.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code></p>
+<span class="">       &quot;version&quot;: &quot;3.1.0&quot;</span></pre><h3>Check the projected files</h3>
+      <p>The in-memory check passed. Use a tree with this isolated change applied at the base above.
+      Replace BUNDLE and TREE with your evidence file and the projected directory.</p>
+      <div class="command"><code>python3 -m aegis BUNDLE --check R9 TREE</code><button type="button" data-copy class="js copy" aria-label="Copy python3 -m a"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+      <p>Run your application checks separately. This check never closes a deployment finding.</p></section><section data-view="scanners"><h3>Scanner evidence</h3>
+        <p>5 of 5 reports match this cause in source. Duplicates contribute no extra points.
+        Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s03 · tide</b>
+                east · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/ink-render · 2.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s04 · shoal</b>
+                east · closed · matched source</summary>
+                <p>15 Jan 2026 · 09:00 UTC · node_modules/ink-render · 2.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s11 · tide</b>
+                vault · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/ink-render · 2.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s15 · tide</b>
+                island · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/ink-render · 2.0.0</p>
+                <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s16 · tide</b>
+                canary · closed · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/ink-render · 2.0.0</p>
+                <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details></section>
+      </article><article id="repair-C5" data-repair="C5">
+      <div class="meta"><span>Priority 2</span> C5 <i></i> Impact 5/10 <i></i> 7 points</div>
+      <h2>Roll out bay-codec 1.0.1</h2><p class="lead">Still affected · edge, west</p>
+      <p class="target"><code>node_modules/bay-codec</code> &nbsp; 1.0.0 → 1.0.1</p>
+      <div class="pipeline">
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg><div>Proposal<strong>change-11</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0 0c0-6 12-1 12-9m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z"/></svg><div>Merge<strong title="75df3912eb54867b3dfb0b00c26d1a874722aec4">75df3912</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><div>At head<strong>1.0.1</strong></div></div>
+       <div class="distribution"><span>Deployments</span><div class="segments"><span class="act" style="flex:2"></span><span class="clear" style="flex:4"></span></div>
+       <span>2 to fix · 4 clear</span></div></div>
+      <div class="modes js"><button data-mode="deployments">Deployments</button><button data-mode="patch">Patch & checks</button><button data-mode="scanners">Scanners (8)</button><button data-mode="priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</button></div>
+      <div data-view="deployments">
+      <div class="between controls"><h3>Deployment evidence <small>6</small></h3>
+      <select class="js" aria-label="Filter assets for C5"><option value="">All deployments</option><option value="act">Needs action</option><option value="gap">Visibility gaps</option><option value="clear">Verified clear</option><option value="defer">Deferred</option></select></div>
+      <div class="ledger"><div class="grid labels"><span>Deployment</span><span>Status</span>
+      <span>Revision</span><span>Match</span><span>Present</span><span>Used</span><span>Exposed</span><span>Points</span></div>
+      <details class="asset" data-kind="act" data-asset="west">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>west</b><span class="status act">Reopened</span>
+    <span class="rev"><code>8dc6150b</code>
+    <small>1.0.0</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Exposed · No"><i>Exposed</i><span class="sr">No</span>×</span><strong>4</strong></summary><div class="trace"><strong>Check the rollback before retrying. Verify the new digest and fixed value or absence on this asset after rollout.</strong>
+       <p>Production · Relevance 1 · Confidence 0.8</p>
+       <ol><li><b>15 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>13 Jan 2026 · 10:00 UTC</b> · fixed
+          <div>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>10 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="act" data-asset="edge">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>edge</b><span class="status act">Reopened</span>
+    <span class="rev"><code>8dc6150b</code>
+    <small>1.0.0</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fNone" title="Used · Unknown"><i>Used</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Exposed · Unknown"><i>Exposed</i><span class="sr">Unknown</span>–</span><strong>3</strong></summary><div class="trace"><strong>Check the rollback before retrying. Verify the new digest and fixed value or absence on this asset after rollout.</strong>
+       <p>Production · Relevance 1 · Confidence 0.6</p>
+       <ol><li><b>15 Jan 2026 · 21:00 UTC</b> · affected
+          <div>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>09 Jan 2026 · 10:00 UTC</b> · fixed
+          <div>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>07 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="clear" data-asset="east">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>east</b><span class="status clear">Closed</span>
+    <span class="rev"><code>75df3912</code>
+    <small>1.0.1</small></span>
+    <span class="fact fFalse" title="Match · No"><i>Match</i><span class="sr">No</span>×</span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Exposed · No"><i>Exposed</i><span class="sr">No</span>×</span><strong>0</strong></summary><div class="trace"><strong>Fresh evidence clears the earlier positive on this asset only.</strong>
+       <p>Production · Relevance 1 · Confidence 0</p>
+       <ol><li><b>15 Jan 2026 · 18:00 UTC</b> · fixed
+          <div>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>15 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed Yes</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="clear" data-asset="lab">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>lab</b><span class="status clear">Unaffected</span>
+    <span class="rev"><code>8dc6150b</code>
+    <small>Absent</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Present · No"><i>Present</i><span class="sr">No</span>×</span><span class="fact fNone" title="Used · Unknown"><i>Used</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Exposed · Unknown"><i>Exposed</i><span class="sr">Unknown</span>–</span><strong>0</strong></summary><div class="trace"><strong>The latest record confirms a fixed value or explicit absence.</strong>
+       <p>Staging · Relevance 0.5 · Confidence 0</p>
+       <ol><li><b>14 Jan 2026 · 10:00 UTC</b> · absent
+          <div>Resolved 1.0.0 · Observed —
+          · Present No · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="clear" data-asset="north">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>north</b><span class="status clear">Closed</span>
+    <span class="rev"><code>75df3912</code>
+    <small>1.0.1</small></span>
+    <span class="fact fFalse" title="Match · No"><i>Match</i><span class="sr">No</span>×</span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Exposed · No"><i>Exposed</i><span class="sr">No</span>×</span><strong>0</strong></summary><div class="trace"><strong>Fresh evidence clears the earlier positive on this asset only.</strong>
+       <p>Production · Relevance 1 · Confidence 0</p>
+       <ol><li><b>14 Jan 2026 · 10:00 UTC</b> · fixed
+          <div>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>11 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="clear" data-asset="south">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>south</b><span class="status clear">Closed</span>
+    <span class="rev"><code>75df3912</code>
+    <small>1.0.1</small></span>
+    <span class="fact fFalse" title="Match · No"><i>Match</i><span class="sr">No</span>×</span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Exposed · No"><i>Exposed</i><span class="sr">No</span>×</span><strong>0</strong></summary><div class="trace"><strong>Fresh evidence clears the earlier positive on this asset only.</strong>
+       <p>Production · Relevance 1 · Confidence 0</p>
+       <ol><li><b>15 Jan 2026 · 19:00 UTC</b> · fixed
+          <div>Resolved 1.0.1 · Observed 1.0.1
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>15 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved 1.0.0 · Observed 1.0.0
+          · Present Yes · Used Yes · Exposed No</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
+      <p class="empty" hidden>No deployments in this view.</p>
+      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
+      <a class="button" href="./C5.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
+      <p>Reference only. The source already contains this fix. Verify the built artifact and roll it out to the remaining deployments.</p><p>node_modules/bay-codec version becomes 1.0.1. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
       <pre><span class="minus">--- a/package-lock.json</span>
 <span class="plus">+++ b/package-lock.json</span>
 <span class="">@@ -3,7 +3,7 @@</span>
@@ -293,58 +459,69 @@ pre{overflow:auto;padding:16px;background:var(--light);border-radius:8px}
 <span class="plus">+      &quot;version&quot;: &quot;1.0.1&quot;</span>
 <span class="">     },</span>
 <span class="">     &quot;node_modules/ink-render&quot;: {</span>
-<span class="">       &quot;version&quot;: &quot;2.0.0&quot;</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
-      <p>In-memory source check passed · <a href="./C5.patch" download>Save patch</a></p>
-      <code>python3 -m aegis BUNDLE --check C5 TREE</code></details>
-      <details class="fold" open><summary>What could change the ranking?</summary>
-        <ul><li>Confirm exposure on <b>edge</b> → 9 points,
-                      rank 2</li><li>Confirm exposure on <b>west</b> → 8 points,
-                      rank 2</li></ul>
-        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
-      <details class="fold"><summary>Scanner evidence · 6 matched source</summary>
-      <ol><li><b>s01 · tide · east</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/bay-codec · 1.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s02 · shoal · east</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/bay-codec · 1.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s07 · tide · west</b> · closed · 2026-01-13T09:00:00Z
-        <br>no advisory match · node_modules/bay-codec · 1.0.1
-        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li><li><b>s08 · tide · north</b> · open · 2026-01-11T09:00:00Z
-        <br>matched source · node_modules/bay-codec · 1.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s12 · tide · edge</b> · closed · 2026-01-09T09:00:00Z
-        <br>no advisory match · node_modules/bay-codec · 1.0.1
-        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li><li><b>s13 · tide · lab</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/bay-codec · 1.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s17 · tide · south</b> · open · 2026-01-15T09:00:00Z
-        <br>matched source · node_modules/bay-codec · 1.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s18 · shoal · west</b> · open · 2026-01-15T09:00:00Z
-        <br>matched source · node_modules/bay-codec · 1.0.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li></ol></details>
-    </article><article id="repair-A7">
-      <div class="meta">A7 &nbsp; / &nbsp; Impact 7 of 10 &nbsp; / &nbsp; 3.5 points</div>
-      <h2>bucket.archive</h2><p class="action">Review source fix · warehouse</p>
-      <p><code>bucket.archive</code> &nbsp; shared → limited</p>
-      <div class="steps"><div>Proposal<strong>Local diff</strong></div>
-        <div>Merge<strong>Unverified</strong></div>
-        <div>At head<strong>shared</strong></div>
-        <div>Needs action<strong>1 of 1</strong></div></div>
-      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for A7">
-        <option value="">All assets</option><option value="act">Needs action</option>
-        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
-        <option value="defer">Deferred</option></select></label></div>
-      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
-        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="act"><td><details><summary>warehouse</summary>
-    <div class="trace">staging · Relevance 0.5 · Confidence 1
-    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved shared · Observed shared
-          · Present Yes · Used Yes · Exposed Yes</li></ol></div></details></td>
-    <td class="state">open</td><td><code>75df3912</code></td>
-    <td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>3.5</td></tr></tbody></table></div>
-      <p class="empty" hidden>No assets in this view.</p>
-      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
-      <details class="fold"><summary>Review patch and checks</summary>
-      <p>bucket.archive access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code></p>
+<span class="">       &quot;version&quot;: &quot;2.0.0&quot;</span></pre><h3>Check the projected files</h3>
+      <p>The in-memory check passed. Use a tree with this isolated change applied at the base above.
+      Replace BUNDLE and TREE with your evidence file and the projected directory.</p>
+      <div class="command"><code>python3 -m aegis BUNDLE --check C5 TREE</code><button type="button" data-copy class="js copy" aria-label="Copy python3 -m a"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+      <p>Run your application checks separately. This check never closes a deployment finding.</p></section><section data-view="scanners"><h3>Scanner evidence</h3>
+        <p>6 of 8 reports match this cause in source. Duplicates contribute no extra points.
+        Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s01 · tide</b>
+                east · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s02 · shoal</b>
+                east · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s07 · tide</b>
+                west · closed · no advisory match</summary>
+                <p>13 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.1</p>
+                <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s08 · tide</b>
+                north · open · matched source</summary>
+                <p>11 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s12 · tide</b>
+                edge · closed · no advisory match</summary>
+                <p>09 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.1</p>
+                <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s13 · tide</b>
+                lab · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s17 · tide</b>
+                south · open · matched source</summary>
+                <p>15 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s18 · shoal</b>
+                west · open · matched source</summary>
+                <p>15 Jan 2026 · 09:00 UTC · node_modules/bay-codec · 1.0.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details></section>
+      </article><article id="repair-A7" data-repair="A7">
+      <div class="meta"><span>Priority 3</span> A7 <i></i> Impact 7/10 <i></i> 3.5 points</div>
+      <h2>Set bucket.archive access to limited</h2><p class="lead">Needs action · warehouse</p>
+      <p class="target"><code>bucket.archive</code> &nbsp; shared → limited</p>
+      <div class="pipeline">
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg><div>Proposal<strong>Local diff</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0 0c0-6 12-1 12-9m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z"/></svg><div>Merge<strong title="No recorded merge">Unverified</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><div>At head<strong>shared</strong></div></div>
+       <div class="distribution"><span>Deployments</span><div class="segments"><span class="act" style="flex:1"></span></div>
+       <span>1 to fix</span></div></div>
+      <div class="modes js"><button data-mode="deployments">Deployments</button><button data-mode="patch">Patch & checks</button><button data-mode="scanners">Scanners (1)</button><button data-mode="priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</button></div>
+      <div data-view="deployments">
+      <div class="between controls"><h3>Deployment evidence <small>1</small></h3>
+      <select class="js" aria-label="Filter assets for A7"><option value="">All deployments</option><option value="act">Needs action</option><option value="gap">Visibility gaps</option><option value="clear">Verified clear</option><option value="defer">Deferred</option></select></div>
+      <div class="ledger"><div class="grid labels"><span>Deployment</span><span>Status</span>
+      <span>Revision</span><span>Match</span><span>Present</span><span>Used</span><span>Exposed</span><span>Points</span></div>
+      <details class="asset" data-kind="act" data-asset="warehouse">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>warehouse</b><span class="status act">Open</span>
+    <span class="rev"><code>75df3912</code>
+    <small>shared</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Used · Yes"><i>Used</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Exposed · Yes"><i>Exposed</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><strong>3.5</strong></summary><div class="trace"><strong>Verify the new digest and fixed value or absence on this asset after rollout.</strong>
+       <p>Staging · Relevance 0.5 · Confidence 1</p>
+       <ol><li><b>15 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved shared · Observed shared
+          · Present Yes · Used Yes · Exposed Yes</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
+      <p class="empty" hidden>No deployments in this view.</p>
+      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
+      <a class="button" href="./A7.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
+      <p>Check compatibility and configuration intent before approving this change.</p><p>bucket.archive access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
       <pre><span class="minus">--- a/infrastructure.json</span>
 <span class="plus">+++ b/infrastructure.json</span>
 <span class="">@@ -1,7 +1,7 @@</span>
@@ -355,43 +532,48 @@ pre{overflow:auto;padding:16px;background:var(--light);border-radius:8px}
 <span class="plus">+      &quot;access&quot;: &quot;limited&quot;</span>
 <span class="">     },</span>
 <span class="">     &quot;bucket.mirror&quot;: {</span>
-<span class="">       &quot;access&quot;: &quot;shared&quot;</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
-      <p>In-memory source check passed · <a href="./A7.patch" download>Save patch</a></p>
-      <code>python3 -m aegis BUNDLE --check A7 TREE</code></details>
-      <details class="fold" open><summary>What could change the ranking?</summary>
-        <ul><li>Verify a fixed rollout on <b>warehouse</b> → 0 points,
-                      off queue</li></ul>
-        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
-      <details class="fold"><summary>Scanner evidence · 1 matched source</summary>
-      <ol><li><b>s09 · tide · warehouse</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · bucket.archive · shared
-        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li></ol></details>
-    </article><article id="repair-M7">
-      <div class="meta">M7 &nbsp; / &nbsp; Impact 7 of 10 &nbsp; / &nbsp; 2.1 points</div>
-      <h2>bucket.mirror</h2><p class="action">Review source fix · warehouse</p>
-      <p><code>bucket.mirror</code> &nbsp; shared → limited</p>
-      <div class="steps"><div>Proposal<strong>Local diff</strong></div>
-        <div>Merge<strong>Unverified</strong></div>
-        <div>At head<strong>shared</strong></div>
-        <div>Needs action<strong>1 of 1</strong></div></div>
-      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for M7">
-        <option value="">All assets</option><option value="act">Needs action</option>
-        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
-        <option value="defer">Deferred</option></select></label></div>
-      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
-        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="act"><td><details><summary>warehouse</summary>
-    <div class="trace">staging · Relevance 0.5 · Confidence 0.6
-    <ol><li><b>2026-01-15T10:00:00Z</b> · affected
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved shared · Observed shared
-          · Present Yes · Used — · Exposed —</li></ol></div></details></td>
-    <td class="state">open · suppressed until 2026-01-18T10:00:00Z</td><td><code>75df3912</code></td>
-    <td>Yes</td><td>Yes</td><td>—</td><td>—</td><td>2.1</td></tr></tbody></table></div>
-      <p class="empty" hidden>No assets in this view.</p>
-      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
-      <details class="fold"><summary>Review patch and checks</summary>
-      <p>bucket.mirror access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code></p>
+<span class="">       &quot;access&quot;: &quot;shared&quot;</span></pre><h3>Check the projected files</h3>
+      <p>The in-memory check passed. Use a tree with this isolated change applied at the base above.
+      Replace BUNDLE and TREE with your evidence file and the projected directory.</p>
+      <div class="command"><code>python3 -m aegis BUNDLE --check A7 TREE</code><button type="button" data-copy class="js copy" aria-label="Copy python3 -m a"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+      <p>Run your application checks separately. This check never closes a deployment finding.</p></section><section data-view="scanners"><h3>Scanner evidence</h3>
+        <p>1 of 1 reports match this cause in source. Duplicates contribute no extra points.
+        Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s09 · tide</b>
+                warehouse · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · bucket.archive · shared</p>
+                <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details></section>
+      </article><article id="repair-M7" data-repair="M7">
+      <div class="meta"><span>Priority 4</span> M7 <i></i> Impact 7/10 <i></i> 2.1 points</div>
+      <h2>Set bucket.mirror access to limited</h2><p class="lead">Needs action · warehouse</p>
+      <p class="target"><code>bucket.mirror</code> &nbsp; shared → limited</p>
+      <div class="pipeline">
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg><div>Proposal<strong>Local diff</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0 0c0-6 12-1 12-9m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z"/></svg><div>Merge<strong title="No recorded merge">Unverified</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><div>At head<strong>shared</strong></div></div>
+       <div class="distribution"><span>Deployments</span><div class="segments"><span class="act" style="flex:1"></span></div>
+       <span>1 to fix</span></div></div>
+      <div class="modes js"><button data-mode="deployments">Deployments</button><button data-mode="patch">Patch & checks</button><button data-mode="scanners">Scanners (1)</button><button data-mode="priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</button></div>
+      <div data-view="deployments">
+      <div class="between controls"><h3>Deployment evidence <small>1</small></h3>
+      <select class="js" aria-label="Filter assets for M7"><option value="">All deployments</option><option value="act">Needs action</option><option value="gap">Visibility gaps</option><option value="clear">Verified clear</option><option value="defer">Deferred</option></select></div>
+      <div class="ledger"><div class="grid labels"><span>Deployment</span><span>Status</span>
+      <span>Revision</span><span>Match</span><span>Present</span><span>Used</span><span>Exposed</span><span>Points</span></div>
+      <details class="asset" data-kind="act" data-asset="warehouse">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>warehouse</b><span class="status act">Open · suppressed</span>
+    <span class="rev"><code>75df3912</code>
+    <small>shared</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fNone" title="Used · Unknown"><i>Used</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Exposed · Unknown"><i>Exposed</i><span class="sr">Unknown</span>–</span><strong>2.1</strong></summary><div class="trace"><strong>Suppression leaves this repair actionable. Verify the new digest and fixed value or absence on this asset after rollout.</strong><p>suppressed until 18 Jan 2026 · 10:00 UTC</p>
+       <p>Staging · Relevance 0.5 · Confidence 0.6</p>
+       <ol><li><b>15 Jan 2026 · 10:00 UTC</b> · affected
+          <div>Resolved shared · Observed shared
+          · Present Yes · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
+      <p class="empty" hidden>No deployments in this view.</p>
+      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="patch"><div class="between controls"><h3>Review patch</h3>
+      <a class="button" href="./M7.patch" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save diff</a></div>
+      <p>Check compatibility and configuration intent before approving this change.</p><p>bucket.mirror access becomes limited. Other projected settings stay unchanged. Verify each deployment separately.</p><p>Base <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></p>
       <pre><span class="minus">--- a/infrastructure.json</span>
 <span class="plus">+++ b/infrastructure.json</span>
 <span class="">@@ -4,7 +4,7 @@</span>
@@ -402,115 +584,299 @@ pre{overflow:auto;padding:16px;background:var(--light);border-radius:8px}
 <span class="plus">+      &quot;access&quot;: &quot;limited&quot;</span>
 <span class="">     }</span>
 <span class="">   }</span>
-<span class=""> }</span></pre><p>Apply the patch at the base revision and run the single-field check. Confirm the built artifact and refresh each affected asset.</p>
-      <p>In-memory source check passed · <a href="./M7.patch" download>Save patch</a></p>
-      <code>python3 -m aegis BUNDLE --check M7 TREE</code></details>
-      <details class="fold" open><summary>What could change the ranking?</summary>
-        <ul><li>Confirm exposure on <b>warehouse</b> → 3.5 points,
-                      rank 4</li></ul>
-        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
-      <details class="fold"><summary>Scanner evidence · 1 matched source</summary>
-      <ol><li><b>s10 · tide · warehouse</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · bucket.mirror · shared
-        <br><code>75df3912eb54867b3dfb0b00c26d1a874722aec4<br>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></li></ol></details>
-    </article><article id="repair-D8">
-      <div class="meta">D8 &nbsp; / &nbsp; Impact 8 of 10 &nbsp; / &nbsp; 0 points</div>
-      <h2>manual-kit</h2><p class="action">No immediate repair</p>
-      <p><code>node_modules/manual-kit</code> &nbsp; 3.1.0 → 3.1.1</p>
-      <div class="steps"><div>Proposal<strong>None</strong></div>
-        <div>Merge<strong>Unverified</strong></div>
-        <div>At head<strong>3.1.0</strong></div>
-        <div>Needs action<strong>0 of 2</strong></div></div>
-      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for D8">
-        <option value="">All assets</option><option value="act">Needs action</option>
-        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
-        <option value="defer">Deferred</option></select></label></div>
-      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
-        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="settled"><td><details><summary>east</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0
-    <ol><li><b>2026-01-15T10:00:00Z</b> · missing observation
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 3.1.0 · Observed —
-          · Present — · Used — · Exposed —</li><li><b>2026-01-15T18:00:00Z</b> · absent
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 3.1.0 · Observed —
-          · Present No · Used — · Exposed —</li></ol></div></details></td>
-    <td class="state">unaffected</td><td><code>75df3912</code></td>
-    <td>Yes</td><td>No</td><td>—</td><td>—</td><td>0</td></tr><tr class="settled"><td><details><summary>lab</summary>
-    <div class="trace">staging · Relevance 0.5 · Confidence 0
-    <ol><li><b>2026-01-14T10:00:00Z</b> · absent
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 3.1.0 · Observed —
-          · Present No · Used — · Exposed —</li></ol></div></details></td>
-    <td class="state">unaffected</td><td><code>8dc6150b</code></td>
-    <td>Yes</td><td>No</td><td>—</td><td>—</td><td>0</td></tr></tbody></table></div>
-      <p class="empty" hidden>No assets in this view.</p>
-      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
-      
-      <details class="fold" open><summary>What could change the ranking?</summary>
-        <ul><li>No pending evidence in this scope.</li></ul>
-        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
-      <details class="fold"><summary>Scanner evidence · 2 matched source</summary>
-      <ol><li><b>s05 · tide · east</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/manual-kit · 3.1.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li><li><b>s14 · tide · lab</b> · open · 2026-01-14T09:00:00Z
-        <br>matched source · node_modules/manual-kit · 3.1.0
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li></ol></details>
-    </article><article id="repair-L10">
-      <div class="meta">L10 &nbsp; / &nbsp; Impact 10 of 10 &nbsp; / &nbsp; 0 points</div>
-      <h2>rope-lib</h2><p class="action">No immediate repair</p>
-      <p><code>node_modules/rope-lib</code> &nbsp; 4.0.0 → 4.0.2</p>
-      <div class="steps"><div>Proposal<strong>None</strong></div>
-        <div>Merge<strong>Unverified</strong></div>
-        <div>At head<strong>4.0.2</strong></div>
-        <div>Needs action<strong>0 of 1</strong></div></div>
-      <div class="heading"><h3>Deployment evidence</h3><label>Show <select aria-label="Filter assets for L10">
-        <option value="">All assets</option><option value="act">Needs action</option>
-        <option value="gap">Visibility gaps</option><option value="settled">Verified clear</option>
-        <option value="defer">Deferred</option></select></label></div>
-      <div class="table"><table><thead><tr><th>Asset</th><th>Status</th><th>Revision</th><th>Match</th>
-        <th>Present</th><th>Used</th><th>Exposed</th><th>Points</th></tr></thead><tbody><tr class="settled"><td><details><summary>east</summary>
-    <div class="trace">production · Relevance 1 · Confidence 0
-    <ol><li><b>2026-01-15T10:00:00Z</b> · fixed
-          <br>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code>
-          <br>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code>
-          <br>Resolved 4.0.2 · Observed 4.0.2
-          · Present Yes · Used — · Exposed —</li><li><b>2026-01-15T18:00:00Z</b> · fixed
-          <br>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code>
-          <br>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code>
-          <br>Resolved 4.0.2 · Observed 4.0.2
-          · Present Yes · Used — · Exposed —</li></ol></div></details></td>
-    <td class="state">unaffected</td><td><code>75df3912</code></td>
-    <td>No</td><td>Yes</td><td>—</td><td>—</td><td>0</td></tr></tbody></table></div>
-      <p class="empty" hidden>No assets in this view.</p>
-      <p class="hint">Expand an asset for its artifact history. A dash means unknown. Stale rows show the last observation.</p>
-      
-      <details class="fold" open><summary>What could change the ranking?</summary>
-        <ul><li>No pending evidence in this scope.</li></ul>
-        <p class="hint">Each scenario changes one asset and holds other repairs constant.</p></details>
-      <details class="fold"><summary>Scanner evidence · 0 matched source</summary>
-      <ol><li><b>s06 · tide · east</b> · open · 2026-01-14T09:00:00Z
-        <br>no advisory match · node_modules/rope-lib · 4.0.2
-        <br><code>8dc6150b7c97ce322ac51a9b159810eac8095f78<br>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></li></ol></details>
-    </article></section></main>
-    <script>
-    const articles = [...document.querySelectorAll('article')];
-    function selectRepair() {
-      const chosen = articles.find(a => '#' + a.id === location.hash) || articles[0];
-      for (const item of articles) item.hidden = item !== chosen;
-      document.querySelectorAll('nav a').forEach(link => {
-        link.setAttribute('aria-current', String(link.hash === '#' + chosen.id));
-      });
+<span class=""> }</span></pre><h3>Check the projected files</h3>
+      <p>The in-memory check passed. Use a tree with this isolated change applied at the base above.
+      Replace BUNDLE and TREE with your evidence file and the projected directory.</p>
+      <div class="command"><code>python3 -m aegis BUNDLE --check M7 TREE</code><button type="button" data-copy class="js copy" aria-label="Copy python3 -m a"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+      <p>Run your application checks separately. This check never closes a deployment finding.</p></section><section data-view="scanners"><h3>Scanner evidence</h3>
+        <p>1 of 1 reports match this cause in source. Duplicates contribute no extra points.
+        Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s10 · tide</b>
+                warehouse · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · bucket.mirror · shared</p>
+                <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details></section>
+      </article><article id="repair-D8" data-repair="D8">
+      <div class="meta"><span>Unranked</span> D8 <i></i> Impact 8/10 <i></i> 0 points</div>
+      <h2>Review manual-kit</h2><p class="lead">No immediate repair</p>
+      <p class="target"><code>node_modules/manual-kit</code> &nbsp; 3.1.0 → 3.1.1</p>
+      <div class="pipeline">
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg><div>Proposal<strong>None</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0 0c0-6 12-1 12-9m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z"/></svg><div>Merge<strong title="No recorded merge">Unverified</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><div>At head<strong>3.1.0</strong></div></div>
+       <div class="distribution"><span>Deployments</span><div class="segments"><span class="clear" style="flex:2"></span></div>
+       <span>2 clear</span></div></div>
+      <div class="modes js"><button data-mode="deployments">Deployments</button><button data-mode="scanners">Scanners (2)</button><button data-mode="priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</button></div>
+      <div data-view="deployments">
+      <div class="between controls"><h3>Deployment evidence <small>2</small></h3>
+      <select class="js" aria-label="Filter assets for D8"><option value="">All deployments</option><option value="act">Needs action</option><option value="gap">Visibility gaps</option><option value="clear">Verified clear</option><option value="defer">Deferred</option></select></div>
+      <div class="ledger"><div class="grid labels"><span>Deployment</span><span>Status</span>
+      <span>Revision</span><span>Match</span><span>Present</span><span>Used</span><span>Exposed</span><span>Points</span></div>
+      <details class="asset" data-kind="clear" data-asset="east">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>east</b><span class="status clear">Unaffected</span>
+    <span class="rev"><code>75df3912</code>
+    <small>Absent</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Present · No"><i>Present</i><span class="sr">No</span>×</span><span class="fact fNone" title="Used · Unknown"><i>Used</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Exposed · Unknown"><i>Exposed</i><span class="sr">Unknown</span>–</span><strong>0</strong></summary><div class="trace"><strong>The latest record confirms a fixed value or explicit absence.</strong>
+       <p>Production · Relevance 1 · Confidence 0</p>
+       <ol><li><b>15 Jan 2026 · 18:00 UTC</b> · absent
+          <div>Resolved 3.1.0 · Observed —
+          · Present No · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>15 Jan 2026 · 10:00 UTC</b> · missing observation
+          <div>Resolved 3.1.0 · Observed —
+          · Present Unknown · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details><details class="asset" data-kind="clear" data-asset="lab">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>lab</b><span class="status clear">Unaffected</span>
+    <span class="rev"><code>8dc6150b</code>
+    <small>Absent</small></span>
+    <span class="fact fTrue" title="Match · Yes"><i>Match</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fFalse" title="Present · No"><i>Present</i><span class="sr">No</span>×</span><span class="fact fNone" title="Used · Unknown"><i>Used</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Exposed · Unknown"><i>Exposed</i><span class="sr">Unknown</span>–</span><strong>0</strong></summary><div class="trace"><strong>The latest record confirms a fixed value or explicit absence.</strong>
+       <p>Staging · Relevance 0.5 · Confidence 0</p>
+       <ol><li><b>14 Jan 2026 · 10:00 UTC</b> · absent
+          <div>Resolved 3.1.0 · Observed —
+          · Present No · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
+      <p class="empty" hidden>No deployments in this view.</p>
+      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="scanners"><h3>Scanner evidence</h3>
+        <p>2 of 2 reports match this cause in source. Duplicates contribute no extra points.
+        Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s05 · tide</b>
+                east · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/manual-kit · 3.1.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s14 · tide</b>
+                lab · open · matched source</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/manual-kit · 3.1.0</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details></section>
+      </article><article id="repair-L10" data-repair="L10">
+      <div class="meta"><span>Unranked</span> L10 <i></i> Impact 10/10 <i></i> 0 points</div>
+      <h2>Review rope-lib</h2><p class="lead">No immediate repair</p>
+      <p class="target"><code>node_modules/rope-lib</code> &nbsp; 4.0.0 → 4.0.2</p>
+      <div class="pipeline">
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v18M2 8h10m2 8h8"/></svg><div>Proposal<strong>None</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0 0c0-6 12-1 12-9m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z"/></svg><div>Merge<strong title="No recorded merge">Unverified</strong></div></div>
+       <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><div>At head<strong>4.0.2</strong></div></div>
+       <div class="distribution"><span>Deployments</span><div class="segments"><span class="clear" style="flex:1"></span></div>
+       <span>1 clear</span></div></div>
+      <div class="modes js"><button data-mode="deployments">Deployments</button><button data-mode="scanners">Scanners (1)</button><button data-mode="priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7Zm6 10h4v4h-4Z"/></svg> Test ranking</button></div>
+      <div data-view="deployments">
+      <div class="between controls"><h3>Deployment evidence <small>1</small></h3>
+      <select class="js" aria-label="Filter assets for L10"><option value="">All deployments</option><option value="act">Needs action</option><option value="gap">Visibility gaps</option><option value="clear">Verified clear</option><option value="defer">Deferred</option></select></div>
+      <div class="ledger"><div class="grid labels"><span>Deployment</span><span>Status</span>
+      <span>Revision</span><span>Match</span><span>Present</span><span>Used</span><span>Exposed</span><span>Points</span></div>
+      <details class="asset" data-kind="clear" data-asset="east">
+    <summary class="grid"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>east</b><span class="status clear">Unaffected</span>
+    <span class="rev"><code>75df3912</code>
+    <small>4.0.2</small></span>
+    <span class="fact fFalse" title="Match · No"><i>Match</i><span class="sr">No</span>×</span><span class="fact fTrue" title="Present · Yes"><i>Present</i><span class="sr">Yes</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="fact fNone" title="Used · Unknown"><i>Used</i><span class="sr">Unknown</span>–</span><span class="fact fNone" title="Exposed · Unknown"><i>Exposed</i><span class="sr">Unknown</span>–</span><strong>0</strong></summary><div class="trace"><strong>The latest record confirms a fixed value or explicit absence.</strong>
+       <p>Production · Relevance 1 · Confidence 0</p>
+       <ol><li><b>15 Jan 2026 · 18:00 UTC</b> · fixed
+          <div>Resolved 4.0.2 · Observed 4.0.2
+          · Present Yes · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>75df3912eb54867b3dfb0b00c26d1a874722aec4</code><button type="button" data-copy class="js copy" aria-label="Copy 75df3912eb54"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:9c4f9"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li><li><b>15 Jan 2026 · 10:00 UTC</b> · fixed
+          <div>Resolved 4.0.2 · Observed 4.0.2
+          · Present Yes · Used Unknown · Exposed Unknown</div>
+          <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div>
+          <div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></li></ol></div></details></div>
+      <p class="empty" hidden>No deployments in this view.</p>
+      <p class="legend">Expand a deployment to trace its artifacts. Match refers to the source value.
+      ✓ Yes &nbsp; × No &nbsp; – Unknown. Stale rows show historical evidence.</p></div><section data-view="scanners"><h3>Scanner evidence</h3>
+        <p>0 of 1 reports match this cause in source. Duplicates contribute no extra points.
+        Only fresh deployment evidence can clear an earlier finding.</p><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>s06 · tide</b>
+                east · open · no advisory match</summary>
+                <p>14 Jan 2026 · 09:00 UTC · node_modules/rope-lib · 4.0.2</p>
+                <div>Revision <code>8dc6150b7c97ce322ac51a9b159810eac8095f78</code><button type="button" data-copy class="js copy" aria-label="Copy 8dc6150b7c97"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div><div>Artifact <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code><button type="button" data-copy class="js copy" aria-label="Copy sha256:870a8"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9ZM4 15V3h11"/></svg></button></div></details></section>
+      </article>
+    <section id="changes"><h2>Snapshot changes</h2>
+    <p>15 Jan 2026 · 12:00 UTC → 16 Jan 2026 · 08:00 UTC</p>
+    <h3>First repair · C5 → R9</h3>
+    <p>Each snapshot is scored separately. Leaving scope never counts as a closure.</p>
+    <details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · east</b>
+                        open → closed</summary><p>Observed · <code>1.0.0</code> → <code>1.0.1</code></p><p>Exposed · <code>True</code> → <code>False</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p><p>Points · <code>5</code> → <code>0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · edge</b>
+                        stale → reopened</summary><p>Observed · <code>1.0.1</code> → <code>1.0.0</code></p><p>Used · <code>True</code> → <code>—</code></p><p>Exposed · <code>False</code> → <code>—</code></p><p>Digest · <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code> → <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code></p><p>Points · <code>0</code> → <code>3.0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>C5 · south</b>
+                        open → closed</summary><p>Observed · <code>1.0.0</code> → <code>1.0.1</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p><p>Points · <code>4.0</code> → <code>0</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>D8 · east</b>
+                        missing observation → unaffected</summary><p>Present · <code>—</code> → <code>False</code></p><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>L10 · east</b>
+                        unaffected · evidence changed</summary><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>R9 · canary</b>
+                        missing observation → open</summary><p>Observed · <code>—</code> → <code>2.0.0</code></p><p>Present · <code>—</code> → <code>True</code></p><p>Used · <code>—</code> → <code>True</code></p><p>Exposed · <code>—</code> → <code>True</code></p><p>Points · <code>0</code> → <code>9</code></p></details><details class="claim"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg> <b>R9 · east</b>
+                        open · evidence changed</summary><p>Digest · <code>sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c</code> → <code>sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579</code></p></details></section><section id="gaps"><h2>Visibility gaps</h2><div class="attention"><div class="between"><a href="#repair-R9" data-jump="vault">
+              R9 · ink-render / vault <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><span class="status gap">Inaccessible</span></div>
+              <p>Request read-only deployment evidence from the asset owner. </p></div></section><section id="exceptions"><h2>Risk & suppression</h2><div class="attention"><div class="between"><a href="#repair-R9" data-jump="island">
+              R9 · ink-render / island <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><span class="status defer">Open · accepted-risk</span></div>
+              <p>Review the risk acceptance before 2026-01-17T10:00:00Z. The asset remains affected. Until 17 Jan 2026 · 10:00 UTC</p></div><div class="attention"><div class="between"><a href="#repair-M7" data-jump="warehouse">
+              M7 · bucket.mirror / warehouse <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a><span class="status act">Open · suppressed</span></div>
+              <p>Suppression leaves this repair actionable. Verify the new digest and fixed value or absence on this asset after rollout. Until 18 Jan 2026 · 10:00 UTC</p></div></section><section class="simulation" id="priority">
+      <div class="between"><h2>Test the ranking</h2><button class="button js" data-reset>Reset</button></div>
+      <p>Impact × the sum of confidence × relevance for each actionable deployment.
+         Exposure counts as 1, use as 0.8 and presence as 0.6. Staging counts half as much as production.</p>
+      <p>These scenarios change only the preview. The evidence, export and repair queue stay unchanged.</p>
+      <div class="chart"><div data-base="18" data-key="R9">
+            <b>ink-render</b><span><i></i></span><output>18</output></div><div data-base="7.0" data-key="C5">
+            <b>bay-codec</b><span><i></i></span><output>7</output></div><div data-base="3.5" data-key="A7">
+            <b>bucket.archive</b><span><i></i></span><output>3.5</output></div><div data-base="2.1" data-key="M7">
+            <b>bucket.mirror</b><span><i></i></span><output>2.1</output></div><div data-base="0" data-key="D8">
+            <b>manual-kit</b><span><i></i></span><output>0</output></div><div data-base="0" data-key="L10">
+            <b>rope-lib</b><span><i></i></span><output>0</output></div></div><strong role="status"></strong>
+      <h3>What evidence would change the order?</h3>
+      <div class="choices"><label><input type="checkbox" data-target="R9" data-delta="-9">
+               <span><b>R9 · canary</b> Verify a fixed rollout</span><strong>-9</strong></label><label><input type="checkbox" data-target="R9" data-delta="-9">
+               <span><b>R9 · east</b> Verify a fixed rollout</span><strong>-9</strong></label><label><input type="checkbox" data-target="R9" data-delta="9">
+               <span><b>R9 · island</b> Revisit risk acceptance and confirm exposure</span><strong>+9</strong></label><label><input type="checkbox" data-target="R9" data-delta="9">
+               <span><b>R9 · vault</b> Confirm the affected value and exposure</span><strong>+9</strong></label><label><input type="checkbox" data-target="C5" data-delta="2.0">
+               <span><b>C5 · edge</b> Confirm exposure</span><strong>+2</strong></label><label><input type="checkbox" data-target="C5" data-delta="1.0">
+               <span><b>C5 · west</b> Confirm exposure</span><strong>+1</strong></label><label><input type="checkbox" data-target="A7" data-delta="-3.5">
+               <span><b>A7 · warehouse</b> Verify a fixed rollout</span><strong>-3.5</strong></label><label><input type="checkbox" data-target="M7" data-delta="1.4">
+               <span><b>M7 · warehouse</b> Confirm exposure</span><strong>+1.4</strong></label></div></section></div></main>
+    <div class="toast" role="status" hidden></div><script>(() => {
+  "use strict";
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const panels = all(".content > [id]");
+  const queue = one(".queue");
+  const mobile = matchMedia("(max-width: 850px)");
+  const compact = () => { queue.open = !mobile.matches; };
+  compact();
+  mobile.addEventListener("change", compact);
+  const search = one(".search input");
+  const exports = one(".exports");
+  const toast = one(".toast");
+  let timer;
+  function notify(message) {
+    clearTimeout(timer);
+    toast.hidden = false;
+    toast.textContent = message;
+    timer = setTimeout(() => { toast.hidden = true; }, 3000);
+  }
+
+  function filter(panel) {
+    const menu = one("select", panel);
+    const rows = all(".asset", panel);
+    for (const row of rows) row.hidden = !!menu.value && row.dataset.kind !== menu.value;
+    one(".empty", panel).hidden = rows.some(row => !row.hidden);
+  }
+
+  function view(panel, mode) {
+    if (!all("[data-view]",panel).some(part => part.dataset.view === mode)) mode = "deployments";
+    for (const part of all("[data-view]",panel)) part.hidden = part.dataset.view !== mode;
+    for (const button of all("[data-mode]",panel)) {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
     }
-    window.addEventListener('hashchange', selectRepair);
-    selectRepair();
-    document.querySelectorAll('select').forEach(menu => menu.onchange = () => {
-      const panel = menu.closest('article');
-      const rows = [...panel.querySelectorAll('tbody tr')];
-      rows.forEach(row => row.hidden = !!menu.value && !row.classList.contains(menu.value));
-      panel.querySelector('.empty').hidden = rows.some(row => !row.hidden);
+  }
+
+  function route(move) {
+    const [key, mode, asset] = location.hash.slice(1).split("/");
+    const panel = panels.find(item => item.id === key) || panels[0];
+    if (!panel) return;
+    panels.forEach(item => { item.hidden = item !== panel; });
+    all("aside a").forEach(link => link.setAttribute("aria-current", String(link.hash === "#" + panel.id)));
+    exports.open = false;
+    if (mobile.matches) queue.open = false;
+    if (panel.dataset.repair) view(panel, mode);
+    const row = all(".asset",panel).find(item => item.dataset.asset === asset);
+    if (row) {
+      one("select",panel).value = "";
+      filter(panel);
+      row.open = true;
+      one("summary",row).focus({preventScroll:true});
+      row.scrollIntoView({block:"center"});
+    } else if (move) {
+      const title = one("h2",panel);
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  }
+
+  for (const panel of all("article")) {
+    one("select",panel).onchange = () => filter(panel);
+    for (const button of all("[data-mode]",panel)) {
+      button.onclick = () => {
+        const mode = button.dataset.mode;
+        if (mode === "priority") location.hash = "priority";
+        else {
+          history.pushState(null,"","#" + panel.id + "/" + mode);
+          view(panel,mode);
+        }
+      };
+    }
+  }
+  all("[data-jump]").forEach(link => { link.hash += "/deployments/" + link.dataset.jump; });
+  window.addEventListener("hashchange", () => route(true));
+  for (const link of all("aside a")) {
+    link.onclick = () => {
+      if (link.hash === location.hash) route(true);
+    };
+  }
+
+  function find() {
+    const text = search.value.trim().toLowerCase();
+    const links = all("[data-find]");
+    for (const link of links) link.hidden = !link.dataset.find.toLowerCase().includes(text);
+    one(".nohits").hidden = links.some(link => !link.hidden);
+  }
+  search.oninput = find;
+  search.onkeydown = event => {
+    if (event.key === "Enter") one("[data-find]:not([hidden])")?.click();
+  };
+  document.addEventListener("keydown", event => {
+    if (event.key === "/" && event.target !== search && !event.metaKey && !event.ctrlKey) {
+      event.preventDefault();
+      queue.open = true;
+      search.focus();
+      search.select();
+    } else if (event.key === "Escape") {
+      exports.open = false;
+      search.value = "";
+      find();
+      if (mobile.matches) queue.open = false;
+    }
+  });
+  document.addEventListener("click", async event => {
+    if (!exports.contains(event.target) || event.target.closest(".exports a")) exports.open = false;
+    const button = event.target.closest("[data-copy]");
+    if (!button) return;
+    const text = button.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      notify("Copied");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notify("Text selected. Use your device’s copy command.");
+    }
+  });
+
+  // This chart is a local preview. The underlying ledger and links never change.
+  const chart = one(".chart");
+  const choices = all(".choices input");
+  function simulate() {
+    const ranked = all("[data-base]",chart).map(el => {
+      const key = el.dataset.key;
+      const total = choices.filter(c => c.checked && c.dataset.target === key)
+        .reduce((v,c) => v + Number(c.dataset.delta), Number(el.dataset.base));
+      return {el, key, score:Math.round(total * 100) / 100};
     });
-    </script></html>
+    ranked.sort((a,b) => b.score - a.score || (a.key < b.key ? -1 : 1));
+    const first = ranked[0];
+    for (const {el,score} of ranked) {
+      one("i",el).style.width = 100*score/(first.score || 1) + "%";
+      one("output",el).textContent = score;
+      chart.appendChild(el);
+    }
+    const count = choices.filter(c => c.checked).length;
+    chart.nextElementSibling.textContent = (count ? "Preview · " + count + " selected · " : "Current evidence · ") +
+      (first?.score ? first.key + " leads with " + first.score + " points" : "No actionable repairs");
+    one("[data-reset]").disabled = !count;
+  }
+  choices.forEach(choice => { choice.onchange = simulate; });
+  one("[data-reset]").onclick = () => {
+    choices.forEach(choice => { choice.checked = false; });
+    simulate();
+  };
+  simulate();
+  find();
+  route(false);
+  document.documentElement.classList.add("enhanced");
+})();
+</script></html>

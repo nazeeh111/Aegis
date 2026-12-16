@@ -265,6 +265,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-11T10:00:00Z",
@@ -316,6 +317,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -355,6 +357,7 @@
           "repair": false,
           "policy": "accepted-risk",
           "until": "2026-01-17T10:00:00Z",
+          "treatment": "accepted-risk",
           "history": [
             {
               "at": "2026-01-14T10:00:00Z",
@@ -382,6 +385,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [],
           "confidence": 0,
           "relevance": 1,
@@ -456,6 +460,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -495,6 +500,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-07T10:00:00Z",
@@ -546,6 +552,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-14T10:00:00Z",
@@ -573,6 +580,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-11T10:00:00Z",
@@ -612,6 +620,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -651,6 +660,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-10T10:00:00Z",
@@ -745,6 +755,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -809,6 +820,7 @@
           "repair": true,
           "policy": "suppressed",
           "until": "2026-01-18T10:00:00Z",
+          "treatment": "suppressed",
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -874,6 +886,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -913,6 +926,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-14T10:00:00Z",
@@ -962,6 +976,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -1005,5 +1020,202 @@
       }
     }
   ],
-  "first": "R9"
+  "first": "R9",
+  "comparison": {
+    "as_of": "2026-01-15T12:00:00Z",
+    "head": "75df3912eb54867b3dfb0b00c26d1a874722aec4",
+    "first": "C5",
+    "scores": {
+      "C5": 13.0,
+      "R9": 9,
+      "A7": 3.5,
+      "M7": 2.1,
+      "D8": 0,
+      "L10": 0
+    },
+    "changes": [
+      {
+        "id": "C5",
+        "asset": "east",
+        "before": {
+          "state": "open",
+          "policy": null,
+          "points": 5,
+          "tier": "production",
+          "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+          "observed": "1.0.0",
+          "present": true,
+          "used": true,
+          "exposed": true
+        },
+        "after": {
+          "state": "closed",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": "1.0.1",
+          "present": true,
+          "used": true,
+          "exposed": false
+        }
+      },
+      {
+        "id": "C5",
+        "asset": "edge",
+        "before": {
+          "state": "stale",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": "1.0.1",
+          "present": true,
+          "used": true,
+          "exposed": false
+        },
+        "after": {
+          "state": "reopened",
+          "policy": null,
+          "points": 3.0,
+          "tier": "production",
+          "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+          "observed": "1.0.0",
+          "present": true,
+          "used": null,
+          "exposed": null
+        }
+      },
+      {
+        "id": "C5",
+        "asset": "south",
+        "before": {
+          "state": "open",
+          "policy": null,
+          "points": 4.0,
+          "tier": "production",
+          "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+          "observed": "1.0.0",
+          "present": true,
+          "used": true,
+          "exposed": false
+        },
+        "after": {
+          "state": "closed",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": "1.0.1",
+          "present": true,
+          "used": true,
+          "exposed": false
+        }
+      },
+      {
+        "id": "D8",
+        "asset": "east",
+        "before": {
+          "state": "missing observation",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+          "observed": null,
+          "present": null,
+          "used": null,
+          "exposed": null
+        },
+        "after": {
+          "state": "unaffected",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": null,
+          "present": false,
+          "used": null,
+          "exposed": null
+        }
+      },
+      {
+        "id": "L10",
+        "asset": "east",
+        "before": {
+          "state": "unaffected",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+          "observed": "4.0.2",
+          "present": true,
+          "used": null,
+          "exposed": null
+        },
+        "after": {
+          "state": "unaffected",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": "4.0.2",
+          "present": true,
+          "used": null,
+          "exposed": null
+        }
+      },
+      {
+        "id": "R9",
+        "asset": "canary",
+        "before": {
+          "state": "missing observation",
+          "policy": null,
+          "points": 0,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": null,
+          "present": null,
+          "used": null,
+          "exposed": null
+        },
+        "after": {
+          "state": "open",
+          "policy": null,
+          "points": 9,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": "2.0.0",
+          "present": true,
+          "used": true,
+          "exposed": true
+        }
+      },
+      {
+        "id": "R9",
+        "asset": "east",
+        "before": {
+          "state": "open",
+          "policy": null,
+          "points": 9,
+          "tier": "production",
+          "digest": "sha256:870a8f9819edac232b3c9afc24654e53c76a680dd4bb9403b61c85fa1c148d1c",
+          "observed": "2.0.0",
+          "present": true,
+          "used": true,
+          "exposed": true
+        },
+        "after": {
+          "state": "open",
+          "policy": null,
+          "points": 9,
+          "tier": "production",
+          "digest": "sha256:9c4f97751bf2b93fde98074af239f5c4714ee7c8db06b7030e4d2f72c0af7579",
+          "observed": "2.0.0",
+          "present": true,
+          "used": true,
+          "exposed": true
+        }
+      }
+    ]
+  }
 }

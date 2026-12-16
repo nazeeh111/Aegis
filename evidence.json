@@ -238,6 +238,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -265,6 +266,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-07T10:00:00Z",
@@ -304,6 +306,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-14T10:00:00Z",
@@ -331,6 +334,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-11T10:00:00Z",
@@ -370,6 +374,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -397,6 +402,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-10T10:00:00Z",
@@ -507,6 +513,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-11T10:00:00Z",
@@ -546,6 +553,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -573,6 +581,7 @@
           "repair": false,
           "policy": "accepted-risk",
           "until": "2026-01-17T10:00:00Z",
+          "treatment": "accepted-risk",
           "history": [
             {
               "at": "2026-01-14T10:00:00Z",
@@ -600,6 +609,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [],
           "confidence": 0,
           "relevance": 1,
@@ -669,6 +679,7 @@
           "repair": true,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -733,6 +744,7 @@
           "repair": true,
           "policy": "suppressed",
           "until": "2026-01-18T10:00:00Z",
+          "treatment": "suppressed",
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -798,6 +810,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
@@ -825,6 +838,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-14T10:00:00Z",
@@ -881,6 +895,7 @@
           "repair": false,
           "policy": null,
           "until": null,
+          "treatment": null,
           "history": [
             {
               "at": "2026-01-15T10:00:00Z",
