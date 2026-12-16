@@ -13,14 +13,22 @@ In the Harbor example, the codec upgrade has already merged. Three deployments s
 
 ### Run the release
 
-Download [aegis.pyz](https://github.com/nazeeh111/Aegis/releases/download/v0.1.0/aegis.pyz). Use Python 3.10+ with its standard library. Both examples work without a network connection or credentials.
+Download the [v0.1.0 source archive](https://github.com/nazeeh111/Aegis/archive/refs/tags/v0.1.0.zip) and open a terminal in the extracted directory. Use Python 3.10+ with its standard library. Both examples run offline without credentials.
 
 ```sh
-python3 aegis.pyz --demo harbor --out harbor-report
-python3 aegis.pyz --demo relay --out relay-report
+python3 -m aegis --demo harbor --out harbor-report
+python3 -m aegis --demo relay --out relay-report
 ```
 
 Open `harbor-report/index.html` locally. Select a repair, filter its assets and expand a row for the exact revision, artifact digest and observation history. Review the diff and the evidence that could reorder the queue. Each output directory must be new. Keep the JSON and patches beside the HTML for downloads.
+
+For a portable single-file build, run the following commands from that directory. The checksum covers the application and both bundled fixtures.
+
+```sh
+python3 package.py
+shasum -a 256 -c SHA256SUMS
+python3 build/aegis.pyz --demo harbor
+```
 
 ### Reproduce from a clean checkout
 
@@ -56,7 +64,7 @@ python3 -m aegis fixtures/harbor.json --check R9 build/replay/source
 python3 -m aegis fixtures/harbor.json --json
 ```
 
-The source check passes. The unchanged evidence bundle still marks east affected. The tests perform this check for every exported patch and reject the unpatched bases. Run `python3 package.py` once in a fresh checkout to build `build/aegis.pyz`.
+The source check passes. The unchanged evidence bundle still marks east affected. The tests perform this check for every exported patch and reject the unpatched bases.
 
 ### Why the order changes
 
