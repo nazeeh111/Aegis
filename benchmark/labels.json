@@ -1,0 +1,18 @@
+{
+  "harbor": {
+    "affected": ["A7/warehouse", "C5/east", "C5/south", "C5/west", "M7/warehouse", "R9/east", "R9/island"],
+    "repair": ["A7/warehouse", "C5/east", "C5/south", "C5/west", "M7/warehouse", "R9/east"],
+    "closed": ["C5/north"],
+    "unknown": ["C5/edge", "D8/east", "R9/canary", "R9/vault"],
+    "unaffected": ["C5/lab", "D8/lab", "L10/east"],
+    "first": "C5"
+  },
+  "relay": {
+    "affected": ["A7/warehouse", "C5/edge", "C5/west", "M7/warehouse", "R9/canary", "R9/east", "R9/island"],
+    "repair": ["A7/warehouse", "C5/edge", "C5/west", "M7/warehouse", "R9/canary", "R9/east"],
+    "closed": ["C5/east", "C5/north", "C5/south"],
+    "unknown": ["R9/vault"],
+    "unaffected": ["C5/lab", "D8/east", "D8/lab", "L10/east"],
+    "first": "R9"
+  }
+}

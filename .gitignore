@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+.stackplus-review/
+build/
+*.env*
+.venv/
+private/
+local/
+*.pem
+*.key
